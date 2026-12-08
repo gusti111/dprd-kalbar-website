@@ -1,0 +1,117 @@
+import { test, expect } from '@playwright/test';
+
+const pages = [
+  { path: '/', title: /DPRD Kalbar/ },
+  { path: '/profil.html', title: /Profil DPRD Kalbar/ },
+  { path: '/pimpinan.html', title: /Pimpinan DPRD Kalbar/ },
+  { path: '/berita.html', title: /Berita DPRD Kalbar/ },
+  { path: '/informasi-publik.html', title: /Informasi Publik DPRD Kalbar/ },
+];
+
+const viewportWidths = [320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, 2560];
+
+test.describe('responsive layout across common device widths', () => {
+  for (const width of viewportWidths) {
+    test(`all public pages fit a ${width}px viewport without horizontal clipping`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+
+      for (const route of pages) {
+        await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+        await expect(page).toHaveTitle(route.title);
+        await expect(page.locator('main')).toBeVisible();
+
+        const layout = await page.evaluate(() => {
+          const viewport = window.innerWidth;
+          const documentWidth = document.documentElement.scrollWidth;
+          const bodyWidth = document.body.scrollWidth;
+          const selectors = [
+            'header',
+            'main',
+            'footer',
+            '.container',
+            '.nav-wrap',
+            '.main-nav',
+            '.hero-layout',
+            '.hero-bottom',
+            '.news-archive-item',
+            '.leader-detail-card',
+            '.channel-card',
+            '.resource-secondary',
+          ];
+          const elements = [...document.querySelectorAll(selectors.join(','))];
+          const offenders = elements.flatMap((element) => {
+            const style = getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            if (style.display === 'none' || style.visibility === 'hidden' || rect.width === 0) return [];
+            if (element.closest('[aria-hidden="true"]')) return [];
+            if (rect.left < -1 || rect.right > viewport + 1) {
+              return [{
+                tag: element.tagName.toLowerCase(),
+                className: typeof element.className === 'string' ? element.className : '',
+                left: Math.round(rect.left * 10) / 10,
+                right: Math.round(rect.right * 10) / 10,
+              }];
+            }
+            return [];
+          });
+          return { viewport, documentWidth, bodyWidth, offenders };
+        });
+
+        expect(layout.documentWidth, `${route.path} at ${width}px: document width`).toBeLessThanOrEqual(width);
+        expect(layout.bodyWidth, `${route.path} at ${width}px: body width`).toBeLessThanOrEqual(width);
+        expect(layout.offenders, `${route.path} at ${width}px: visible layout elements outside viewport`).toEqual([]);
+
+        const imagesWithoutAlt = await page.locator('img:not([alt])').count();
+        expect(imagesWithoutAlt, `${route.path} contains images without alt attributes`).toBe(0);
+      }
+    });
+  }
+});
+
+test('mobile navigation opens, navigates, and closes', async ({ page }) => {
+  for (const width of [320, 375, 390, 430, 620]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    const toggle = page.locator('.mobile-toggle');
+    const nav = page.locator('.main-nav');
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav).toBeVisible();
+    await expect(nav.locator('a')).toHaveCount(5);
+
+    await nav.getByRole('link', { name: 'Profil DPRD' }).click();
+    await expect(page).toHaveURL(/\/profil\.html$/);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  }
+});
+
+test('local search returns the verified Prolegma MPM publication', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('.search-trigger').click();
+  await expect(page.locator('#search-panel')).toBeVisible();
+  await page.locator('#site-search').fill('Prolegma');
+  await expect(page.locator('#search-results a').filter({ hasText: 'Kunjungan Prolegma MPM POLNEP' })).toBeVisible();
+});
+
+test('hero carousel controls update the active slide and pause state', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#hero-current')).toHaveText('01');
+
+  await page.locator('#hero-next').click();
+  await expect(page.locator('#hero-current')).toHaveText('02');
+  await expect(page.locator('.hero-slide[data-slide="1"]')).toHaveAttribute('aria-hidden', 'false');
+
+  await page.locator('#hero-pause').click();
+  await expect(page.locator('#hero-pause')).toHaveAttribute('aria-label', 'Lanjutkan slider otomatis');
+});
+
+test('reduced motion preference disables automatic carousel playback', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#hero-pause')).toHaveAttribute('aria-label', 'Lanjutkan slider otomatis');
+});
