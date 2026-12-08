@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 const pages = [
-  { path: '/', title: /DPRD Kalbar/ },
-  { path: '/profil.html', title: /Profil DPRD Kalbar/ },
-  { path: '/pimpinan.html', title: /Pimpinan DPRD Kalbar/ },
-  { path: '/berita.html', title: /Berita DPRD Kalbar/ },
-  { path: '/informasi-publik.html', title: /Informasi Publik DPRD Kalbar/ },
+  { path: '/', slug: 'beranda', title: /DPRD Kalbar/ },
+  { path: '/profil.html', slug: 'profil', title: /Profil DPRD Kalbar/ },
+  { path: '/pimpinan.html', slug: 'pimpinan', title: /Pimpinan DPRD Kalbar/ },
+  { path: '/berita.html', slug: 'berita', title: /Berita DPRD Kalbar/ },
+  { path: '/informasi-publik.html', slug: 'informasi-publik', title: /Informasi Publik DPRD Kalbar/ },
 ];
 
 const viewportWidths = [320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, 2560];
@@ -74,7 +74,7 @@ test('capture full-page desktop and mobile evidence for all pages', async ({ pag
     for (const route of pages) {
       await page.goto(route.path, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main')).toBeVisible();
-      const fileName = `${width}px-${route.path === '/' ? 'beranda' : route.path.replace(/^\\//, '').replace('.html', '')}.png`;
+      const fileName = `${width}px-${route.slug}.png`;
       await page.screenshot({
         path: testInfo.outputPath(fileName),
         fullPage: true,
