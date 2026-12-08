@@ -1,0 +1,102 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const pages = [
+  'index.html',
+  'profil.html',
+  'pimpinan.html',
+  'berita.html',
+  'informasi-publik.html',
+];
+const requiredAssets = [
+  'assets/css/site.css',
+  'assets/js/site.js',
+  'favicon.svg',
+];
+const errors = [];
+const pass = (message) => console.log(`✓ ${message}`);
+const fail = (message) => errors.push(message);
+
+for (const asset of requiredAssets) {
+  if (fs.existsSync(path.join(root, asset))) pass(`Asset tersedia: ${asset}`);
+  else fail(`Asset tidak ditemukan: ${asset}`);
+}
+
+for (const page of pages) {
+  const file = path.join(root, page);
+  if (!fs.existsSync(file)) {
+    fail(`Halaman tidak ditemukan: ${page}`);
+    continue;
+  }
+
+  const html = fs.readFileSync(file, 'utf8');
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
+
+  if (!/^<!doctype html>/i.test(html.trim())) fail(`${page}: doctype HTML tidak ada`);
+  if (!/<html\b[^>]*\blang=["']id["']/i.test(html)) fail(`${page}: atribut lang=id tidak ada`);
+  if (!/<meta\b[^>]*name=["']viewport["']/i.test(html)) fail(`${page}: meta viewport tidak ada`);
+  if (!/<title>[^<]+<\/title>/i.test(html)) fail(`${page}: title tidak ada`);
+  if ((html.match(/<main\b/gi) ?? []).length !== 1) fail(`${page}: harus memiliki tepat satu elemen main`);
+  if (duplicateIds.length) fail(`${page}: ID ganda: ${[...new Set(duplicateIds)].join(', ')}`);
+
+  const images = html.match(/<img\b[^>]*>/gi) ?? [];
+  for (const image of images) {
+    if (!/\balt=["'][^"']*["']/i.test(image)) fail(`${page}: gambar tanpa atribut alt`);
+  }
+
+  const anchors = html.match(/<a\b[^>]*>/gi) ?? [];
+  for (const anchor of anchors) {
+    if (/\btarget=["']_blank["']/i.test(anchor) && !/\brel=["'][^"']*\bnoopener\b[^"']*["']/i.test(anchor)) {
+      fail(`${page}: tautan target=_blank tanpa rel=noopener`);
+    }
+  }
+
+  const references = [
+    ...[...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map((match) => match[1]),
+  ];
+  for (const reference of references) {
+    if (!reference || /^(?:https?:|mailto:|tel:|data:|javascript:|blob:)/i.test(reference)) continue;
+    const [rawPath, rawHash] = reference.split('#');
+    if (!rawPath) {
+      const id = rawHash ? decodeURIComponent(rawHash) : '';
+      if (id && !ids.includes(id)) fail(`${page}: target fragment #${id} tidak ditemukan`);
+      continue;
+    }
+    const cleanPath = decodeURIComponent(rawPath.split('?')[0]);
+    if (cleanPath.startsWith('/')) continue;
+    const resolved = path.normalize(path.join(path.dirname(file), cleanPath));
+    if (!resolved.startsWith(root + path.sep) && resolved !== root) {
+      fail(`${page}: referensi keluar dari root: ${reference}`);
+      continue;
+    }
+    if (!fs.existsSync(resolved)) fail(`${page}: referensi lokal tidak ditemukan: ${reference}`);
+  }
+
+  if (duplicateIds.length === 0) pass(`Struktur dasar valid: ${page}`);
+}
+
+const cssFile = path.join(root, 'assets/css/site.css');
+if (fs.existsSync(cssFile)) {
+  const css = fs.readFileSync(cssFile, 'utf8');
+  const opens = (css.match(/{/g) ?? []).length;
+  const closes = (css.match(/}/g) ?? []).length;
+  if (opens !== closes) fail(`CSS: kurung kurawal tidak seimbang (${opens} pembuka, ${closes} penutup)`);
+  else pass('Kurung kurawal CSS seimbang');
+
+  if (!/prefers-reduced-motion\s*:\s*reduce/.test(css)) fail('CSS: dukungan prefers-reduced-motion tidak ditemukan');
+  else pass('Dukungan prefers-reduced-motion tersedia');
+}
+
+const js = fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf8');
+if (!js.includes('const index=[')) fail('Data pencarian lokal tidak ditemukan');
+else pass('Indeks pencarian lokal tersedia');
+
+if (errors.length) {
+  console.error('\nPemeriksaan gagal:');
+  for (const error of errors) console.error(`- ${error}`);
+  process.exitCode = 1;
+} else {
+  console.log('\nSemua pemeriksaan statis lulus.');
+}

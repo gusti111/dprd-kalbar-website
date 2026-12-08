@@ -51,15 +51,17 @@ Konten faktual yang dicantumkan pada prototipe harus selalu disertai sumber dan 
 - Situs Sekretariat DPRD Provinsi Kalimantan Barat: https://dprd.kalbarprov.go.id/
 - Publikasi pimpinan DPRD masa jabatan 2024–2029 (26 November 2024): https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/
 - Berita optimalisasi PAD (13 November 2026): https://dprd.kalbarprov.go.id/berita/bahas-optimalisasi-pad-dprd-kalbar-gelar-pertemuan-bersama-wagub-kalbar/
-- Berita penerimaan aspirasi Kalbar Revolusi (publikasi beranda 9 November 2026): https://dprd.kalbarprov.go.id/berita/pimpinan-komisi-komisi-dprd-kalbar-terima-aksi-kalbar-revolusi/
-- Rapat koordinasi bersama KPK RI (publikasi beranda 7 November 2026): https://dprd.kalbarprov.go.id/berita/rapat-koordinasi-antara-kpk-ri-bersamaan-dprd-kalbar-dan-perangkat-daerah-prov-kalbar/
+- Audiensi APDESI Merah Putih (publikasi 9 November 2026; kegiatan 6 November): https://dprd.kalbarprov.go.id/berita/ketua-dprd-kalbar-terima-audiensi-dprd-apdesi-merah-putih-kalbar/
+- Kunjungan Prolegma MPM POLNEP (publikasi 6 November 2026; kegiatan 4 November): https://dprd.kalbarprov.go.id/berita/kunjungan-prolegma-mpm/
+- Berita penerimaan aspirasi Kalbar Revolusi (publikasi 9 November 2026): https://dprd.kalbarprov.go.id/berita/pimpinan-komisi-komisi-dprd-kalbar-terima-aksi-kalbar-revolusi/
+- Rapat koordinasi bersama KPK RI (publikasi 7 November 2026): https://dprd.kalbarprov.go.id/berita/rapat-koordinasi-antara-kpk-ri-bersamaan-dprd-kalbar-dan-perangkat-daerah-prov-kalbar/
 - UU Nomor 23 Tahun 2014, Pasal 96 (database peraturan BPK): https://peraturan.bpk.go.id/Details/38685/uu-no-23-tahun-2014
 - Perda Provinsi Kalimantan Barat Nomor 4 Tahun 1964 tentang Lambang Daerah (JDIH Kalbar): https://jdih.kalbarprov.go.id/peraturan/detail-peraturan/86
 - PPID Utama Kalbar: https://ppid.kalbarprov.go.id/
 
 Pimpinan yang dicantumkan merupakan susunan dalam publikasi 26 November 2024. Halaman tidak menyatakan bahwa tidak ada perubahan setelah tanggal tersebut. Periksa kembali keputusan dan publikasi resmi terbaru sebelum memakai data sebagai susunan aktif.
 
-Berita yang ditampilkan merupakan pilihan, bukan arsip lengkap. Item pertama hanya memakai judul dan tanggal yang tercantum pada beranda sumber ketika diperiksa. Untuk berita Optimalisasi PAD, Kalbar Revolusi, dan koordinasi KPK, tanggal publikasi dipisahkan dari tanggal kegiatan sesuai isi artikel. Buka sumber untuk konteks lengkap.
+Berita yang ditampilkan merupakan pilihan, bukan arsip lengkap. Satu item 14 November yang judul berandanya menyebut KADIN tetapi isi artikel menyebut IKADIN tidak dipakai sampai perbedaan itu dikonfirmasi penerbit. Item pertama hanya memakai judul dan tanggal yang tercantum pada beranda sumber ketika diperiksa. Untuk berita Optimalisasi PAD, Kalbar Revolusi, dan koordinasi KPK, tanggal publikasi dipisahkan dari tanggal kegiatan sesuai isi artikel. Buka sumber untuk konteks lengkap.
 
 ## Kredit foto
 
