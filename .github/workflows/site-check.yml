@@ -3,10 +3,12 @@ name: Static site checks
 on:
   push:
     branches:
+      - root
       - main
       - 'feat/**'
   pull_request:
     branches:
+      - root
       - main
 
 permissions:
