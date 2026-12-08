@@ -68,6 +68,22 @@ test.describe('responsive layout across common device widths', () => {
   }
 });
 
+test('capture full-page desktop and mobile evidence for all pages', async ({ page }, testInfo) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+    for (const route of pages) {
+      await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('main')).toBeVisible();
+      const fileName = `${width}px-${route.path === '/' ? 'beranda' : route.path.replace(/^\\//, '').replace('.html', '')}.png`;
+      await page.screenshot({
+        path: testInfo.outputPath(fileName),
+        fullPage: true,
+        animations: 'disabled',
+      });
+    }
+  }
+});
+
 test('mobile navigation opens, navigates, and closes', async ({ page }) => {
   for (const width of [320, 375, 390, 430, 620]) {
     await page.setViewportSize({ width, height: 844 });
