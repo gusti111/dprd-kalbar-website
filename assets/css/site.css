@@ -26,3 +26,8 @@
 @keyframes hero-copy-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hero-panel-in{from{opacity:0;transform:translate3d(12px,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @media(max-width:620px){.hero-photo-layer{animation-duration:34s}.hero-orbit{opacity:.55}}
+
+/* Contrast refinements for supporting text on light and dark surfaces. */
+:root{--muted:#626e65}
+.brand-copy small,.utility-right,.archive-date,.archive-source,.listing-note{color:#626e65}
+.hero-fact-panel small,.hero-image-credit{color:#d6dece}
