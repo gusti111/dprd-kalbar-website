@@ -33,10 +33,10 @@ Lalu buka `http://localhost:8000`.
 
 - Hero carousel otomatis setiap 7,2 detik
 - Kontrol next/previous, pagination, pause/resume, dan swipe pada layar sentuh
-- Autoplay berhenti ketika pointer berada di hero, fokus keyboard masuk ke hero, tab browser tersembunyi, atau reduced-motion aktif
+- Autoplay dijeda saat pointer hover pada perangkat yang mendukung hover, fokus keyboard berada pada konten hero di luar kontrol slider, tab browser tersembunyi, atau reduced-motion aktif. Kontrol slider tetap dapat digunakan untuk menghentikan dan melanjutkan autoplay.
 - Pencarian lokal untuk navigasi, berita, dan kanal informasi
 - Menu mobile, skip link, focus state, dan scroll reveal
-- Motion mengikuti `prefers-reduced-motion`
+- Motion mengikuti `prefers-reduced-motion`; animasi latar, orbit dekoratif, dan teks hero masuk bertahap dengan gerakan ringan. Elemen konten juga menggunakan scroll reveal bertahap.
 
 ## Arah identitas visual
 
@@ -59,7 +59,7 @@ Konten faktual yang dicantumkan pada prototipe harus selalu disertai sumber dan 
 
 Pimpinan yang dicantumkan merupakan susunan dalam publikasi 26 November 2024. Halaman tidak menyatakan bahwa tidak ada perubahan setelah tanggal tersebut. Periksa kembali keputusan dan publikasi resmi terbaru sebelum memakai data sebagai susunan aktif.
 
-Berita yang ditampilkan merupakan pilihan, bukan arsip lengkap. Item pertama hanya memakai judul dan tanggal yang tercantum pada beranda sumber ketika diperiksa. Buka sumber untuk konteks lengkap.
+Berita yang ditampilkan merupakan pilihan, bukan arsip lengkap. Item pertama hanya memakai judul dan tanggal yang tercantum pada beranda sumber ketika diperiksa. Untuk berita Optimalisasi PAD, Kalbar Revolusi, dan koordinasi KPK, tanggal publikasi dipisahkan dari tanggal kegiatan sesuai isi artikel. Buka sumber untuk konteks lengkap.
 
 ## Kredit foto
 
@@ -84,3 +84,7 @@ Foto digunakan dari sumber Commons; atribusi dan tautan lisensi disertakan pada 
 ## Deployment
 
 Proyek ini dapat di-host sebagai situs statis. Jika menggunakan GitHub Pages, arahkan Pages ke root repository dan branch yang disetujui. Domain, logo resmi, dan klaim kelembagaan hanya digunakan setelah ada persetujuan pihak berwenang.
+
+## Status pemeriksaan
+
+Pemeriksaan statis pada 8 Desember 2026: sintaks JavaScript dapat diparse; kurung kurawal CSS seimbang; lima halaman memiliki `lang` dan viewport; tidak ditemukan ID HTML duplikat atau gambar tanpa alt text; serta aturan responsive dan reduced-motion tersedia. Pemeriksaan visual langsung di browser desktop dan perangkat mobile masih diperlukan sebelum prototipe dipromosikan menjadi situs produksi.
