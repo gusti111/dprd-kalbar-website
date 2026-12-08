@@ -83,6 +83,20 @@ Foto digunakan dari sumber Commons; atribusi dan tautan lisensi disertakan pada 
 5. Jangan menghapus penanda prototipe sebelum ada persetujuan dan otorisasi kelembagaan.
 6. DPRD dan Sekretariat DPRD adalah entitas yang berbeda; struktur Sekretariat tidak boleh disamakan dengan struktur politik/alat kelengkapan DPRD.
 
+## Tes responsivitas dan interaksi
+
+Persyaratan tes lokal: Node.js 22 atau lebih baru, npm, dan Chromium Playwright.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+Suite browser memeriksa lima halaman pada lebar 320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, dan 2560 piksel. Tes juga memeriksa navigasi mobile, pencarian Prolegma, kontrol slider, dan preferensi reduced-motion. GitHub Actions menyimpan screenshot serta laporan tes sebagai artifact saat workflow berjalan.
+
+Tes lebar viewport bukan pengganti pemeriksaan pada perangkat fisik. Periksa juga sentuhan, zoom sistem, orientasi, dan performa jaringan pada perangkat yang tersedia.
+
 ## Deployment
 
 Proyek ini dapat di-host sebagai situs statis. Jika menggunakan GitHub Pages, arahkan Pages ke root repository dan branch yang disetujui. Domain, logo resmi, dan klaim kelembagaan hanya digunakan setelah ada persetujuan pihak berwenang.
