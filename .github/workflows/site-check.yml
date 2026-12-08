@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate static website
+    name: Static, responsive, and interaction checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,10 +27,24 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Check JavaScript syntax
-        run: node --check assets/js/site.js
+      - name: Install development dependencies
+        run: npm install --no-audit --no-fund
 
-      - name: Validate HTML structure and local references
-        run: node scripts/verify-site.mjs
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run static and browser tests
+        run: npm test
+
+      - name: Upload browser test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dprd-kalbar-browser-evidence-${{ github.run_id }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
