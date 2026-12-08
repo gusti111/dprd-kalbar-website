@@ -32,3 +32,9 @@ Green, gold, white, red, and black are inspired by the regional emblem colour se
 
 ## Data visualization
 No numeric KPI or charts are included because the prototype has no verified time series or comparable dataset. Three statutory functions are shown as editorial content, not fabricated statistics.
+
+## Accessibility
+- Supporting text on the paper and white surfaces uses a darker muted token (#626E65) to reach at least 4.5:1 contrast.
+- Metadata text on the dark hero uses a light solid token (#D6DECE) rather than low-opacity white.
+- Focus-visible outlines, keyboard controls, image alt text, viewport metadata, and reduced-motion support are included.
+- Motion is progressive enhancement; the content remains available when JavaScript is disabled.
