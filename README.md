@@ -50,7 +50,7 @@ Konten faktual yang dicantumkan pada prototipe harus selalu disertai sumber dan 
 
 - Situs Sekretariat DPRD Provinsi Kalimantan Barat: https://dprd.kalbarprov.go.id/
 - Publikasi pimpinan DPRD masa jabatan 2024–2029 (26 November 2024): https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/
-- Berita optimalisasi PAD (13 November 2026): https://dprd.kalbarprov.go.id/berita/bahas-optimalisasi-pad-dprd-kalbar-gelar-pertemuan-bersama-wagub-kalbar/
+- Publikasi HUT ke-41 IKADIN (tercantum 14 November 2026; kegiatan 10 November): https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-kalbar-hadiri-hut-ke-41-kadin/\n- Berita optimalisasi PAD (13 November 2026): https://dprd.kalbarprov.go.id/berita/bahas-optimalisasi-pad-dprd-kalbar-gelar-pertemuan-bersama-wagub-kalbar/
 - Audiensi APDESI Merah Putih (publikasi 9 November 2026; kegiatan 6 November): https://dprd.kalbarprov.go.id/berita/ketua-dprd-kalbar-terima-audiensi-dprd-apdesi-merah-putih-kalbar/
 - Kunjungan Prolegma MPM POLNEP (publikasi 6 November 2026; kegiatan 4 November): https://dprd.kalbarprov.go.id/berita/kunjungan-prolegma-mpm/
 - Berita penerimaan aspirasi Kalbar Revolusi (publikasi 9 November 2026): https://dprd.kalbarprov.go.id/berita/pimpinan-komisi-komisi-dprd-kalbar-terima-aksi-kalbar-revolusi/
