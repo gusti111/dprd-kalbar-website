@@ -417,3 +417,15 @@ body{font-size:15px;line-height:1.72;color:var(--ink);background:var(--paper)}
 @media(prefers-reduced-motion:reduce){
  .back-to-top,.public-source-row,.photo-story-card,.photo-story-image img,.news-archive-card{transition:none!important}
 }
+
+
+/* Canonical emblem rendering: one clean official source, no cropping or legacy overrides. */
+.brand{align-items:center;gap:14px;min-width:0}
+.brand-mark,.footer-identity .brand-mark{width:46px!important;height:60px!important;flex:0 0 46px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+.brand-mark:before,.brand-mark i{display:none!important}
+.brand-mark img,.footer-identity .brand-mark img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;image-rendering:auto!important}
+.aside-emblem{width:82px!important;height:108px!important;flex:0 0 82px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:5px!important;border:1px solid #e5e1d4!important;border-radius:7px!important;background:#fffefa!important}
+.aside-emblem img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;filter:none!important}
+.hero-aside-main:has(.aside-emblem){gap:17px!important;min-height:136px!important}
+@media(max-width:860px){.brand-mark,.footer-identity .brand-mark{width:42px!important;height:56px!important;flex-basis:42px!important}.aside-emblem{width:72px!important;height:96px!important;flex-basis:72px!important}}
+@media(max-width:620px){.brand-mark,.footer-identity .brand-mark{width:36px!important;height:49px!important;flex-basis:36px!important}.brand{gap:10px!important}.aside-emblem{width:66px!important;height:90px!important;flex-basis:66px!important}}
