@@ -14,7 +14,7 @@ When an official video is supplied:
 
 1. Confirm the footage owner and written reuse permission.
 2. Place the approved file at `assets/videos/hero-kalbar.mp4`.
-3. Keep the current `data-src` path and test playback on Safari/iOS, Chromium, and Firefox.
+3. Keep the current `data-local-video` attribute and test playback on Safari/iOS, Chromium, and Firefox.
 4. Prefer a 16:9 landscape export with H.264 video; no audio track is required for the background experience.
 5. Keep a poster image in the `poster` attribute so the page remains useful before playback and when playback is unavailable.
 6. Do not replace the poster with a generated or unrelated image and do not describe the video as available until the file is committed.
