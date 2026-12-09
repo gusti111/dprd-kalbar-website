@@ -541,3 +541,10 @@ body{font-size:15px;line-height:1.72;color:var(--ink);background:var(--paper)}
 /* Filtering state must take precedence over component display:grid/display:flex declarations. */
 .portal-page [data-portal-card][hidden],
 .portal-page .portal-empty[hidden]{display:none!important}
+
+/* Intrinsic grid minimums must not expand the homepage beyond its container. */
+.intro-layout{grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr)}
+.intro-layout>*{min-width:0}
+@media(max-width:860px){
+ .intro-layout{grid-template-columns:minmax(0,1fr)}
+}

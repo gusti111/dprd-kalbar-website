@@ -51,7 +51,8 @@ test.describe('responsive layout across common device widths', () => {
                 break;
               }
             }
-            if (rect.left >= -1 && rect.right <= viewport + 1) return [];
+            // Ignore elements intentionally outside the viewport but clipped by a scroll or clipping ancestor.
+            if ((rect.left >= -1 && rect.right <= viewport + 1) || clipAncestor) return [];
             return [{
               tag: element.tagName.toLowerCase(),
               className: typeof element.className === 'string' ? element.className : '',
@@ -83,6 +84,22 @@ test.describe('responsive layout across common device widths', () => {
                 position: style.position,
               };
             }).sort((a, b) => (b.scrollWidth - b.clientWidth) - (a.scrollWidth - a.clientWidth)).slice(0, 30);
+          const uncontainedOverflowSources = allElements.flatMap((element) => {
+            const rect = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            if (style.overflowX !== 'visible' || element.scrollWidth <= element.clientWidth + 1) return [];
+            if (rect.left + element.scrollWidth <= viewport + 1) return [];
+            return [{
+              tag: element.tagName.toLowerCase(),
+              className: typeof element.className === 'string' ? element.className : '',
+              id: element.id || '',
+              left: rounded(rect.left),
+              right: rounded(rect.right),
+              clientWidth: element.clientWidth,
+              scrollWidth: element.scrollWidth,
+              contentRight: rounded(rect.left + element.scrollWidth),
+            }];
+          }).sort((a, b) => b.contentRight - a.contentRight).slice(0, 20);
           const pseudoOverflow = allElements.flatMap((element) => ['::before', '::after'].flatMap((pseudo) => {
             const style = getComputedStyle(element, pseudo);
             if (style.content === 'none' || style.content === 'normal' || style.display === 'none') return [];
@@ -104,7 +121,7 @@ test.describe('responsive layout across common device widths', () => {
               transform: style.transform,
             }];
           }));
-          return { viewport, documentWidth, bodyWidth, offenders, scrollOwners, pseudoOverflow: pseudoOverflow.slice(0, 20) };
+          return { viewport, documentWidth, bodyWidth, offenders, scrollOwners, uncontainedOverflowSources, pseudoOverflow: pseudoOverflow.slice(0, 20) };
         });
 
         expect(layout.documentWidth, `${route.path} at ${width}px: document width; layout=${JSON.stringify(layout)}`).toBeLessThanOrEqual(width);
