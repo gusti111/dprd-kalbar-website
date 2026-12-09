@@ -36,3 +36,12 @@ jobs:
 
       - name: Run static and browser tests
         run: npm test
+
+      - name: Upload homepage desktop and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hero-desktop-mobile-screenshots
+          path: test-results/**/*px-beranda.png
+          if-no-files-found: warn
+          retention-days: 3
