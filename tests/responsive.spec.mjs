@@ -200,22 +200,39 @@ test('reduced motion preference disables automatic carousel playback', async ({ 
 });
 
 
-test('homepage embeds a muted hero video and exposes an in-page player popup', async ({ page }) => {
+test('homepage hybrid hero synchronizes HTML5 video poster and documentation slides', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const hero = page.locator('.hero-video-background');
-  await expect(hero).toBeVisible();
-  await expect(hero.locator('iframe')).toHaveAttribute('src', /autoplay=1&mute=1/);
-  const heroBox = await page.locator('.hero').boundingBox();
-  const videoBox = await hero.locator('iframe').boundingBox();
-  expect(videoBox.width).toBeGreaterThanOrEqual(heroBox.width);
-  expect(videoBox.height).toBeGreaterThanOrEqual(heroBox.height);
-  await page.locator('.hero-media-action .hero-video-open').click();
-  await expect(page.locator('dialog.media-dialog')).toBeVisible();
-  await expect(page.locator('dialog.media-dialog iframe')).toHaveAttribute('src', /autoplay=1/);
-  await page.locator('.media-dialog-close').click();
-  await expect(page.locator('dialog.media-dialog')).not.toBeVisible();
-});
+
+  const hero = page.locator('.hero');
+  const mediaSlides = hero.locator('.hero-media');
+  const video = hero.locator('.hero-background-video');
+  await expect(mediaSlides).toHaveCount(3);
+  await expect(hero.locator('.hero-media[data-hero-media="0"]')).toHaveClass(/is-active/);
+  await expect(video).toHaveAttribute('muted', '');
+  await expect(video).toHaveAttribute('autoplay', '');
+  await expect(video).toHaveAttribute('loop', '');
+  await expect(video).toHaveAttribute('playsinline', '');
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveAttribute('data-src', 'assets/videos/hero-kalbar.mp4');
+  await expect(video).toHaveAttribute('poster', /Gedung_DPRD_Kalimantan_Barat/);
+  await expect(video).not.toHaveAttribute('src', /.+/);
+
+  const heroBox = await hero.boundingBox();
+  const stageBox = await hero.locator('.hero-media-stage').boundingBox();
+  expect(stageBox.width).toBeGreaterThanOrEqual(heroBox.width);
+  expect(stageBox.height).toBeGreaterThanOrEqual(heroBox.height);
+
+  await page.locator('#hero-next').click();
+  await expect(hero.locator('.hero-media[data-hero-media="1"]')).toHaveClass(/is-active/);
+  await expect(hero.locator('.hero-media[data-hero-media="0"]')).toHaveAttribute('aria-hidden', 'true');
+  await expect(video).toBePaused();
+  await expect(page.locator('#hero-media-source')).toHaveAttribute('href', /dprd\.kalbarprov\.go\.id\/berita\/pidato-perdana/);
+
+  await page.locator('#hero-next').click();
+  await expect(hero.locator('.hero-media[data-hero-media="2"]')).toHaveClass(/is-active/);
+  await expect(page.locator('#hero-media-source')).toHaveAttribute('href', /paripurna-penyampaian-laporan-kegiatan-reses/);
+});;
 
 test('homepage photo gallery has working controls and in-page lightbox', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
