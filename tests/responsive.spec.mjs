@@ -22,19 +22,7 @@ test.describe('responsive layout across common device widths', () => {
         await page.goto(route.path, { waitUntil: 'domcontentloaded' });
         await expect(page).toHaveTitle(route.title);
         await expect(page.locator('main')).toBeVisible();
-      await page.addStyleTag({
-        content: '.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}',
-      });
-      await page.evaluate(async () => {
-        const images = [...document.querySelectorAll('img[loading="lazy"]')];
-        images.forEach((image) => { image.loading = 'eager'; });
-        await Promise.all(images.map((image) => image.complete ? Promise.resolve() : new Promise((resolve) => {
-          image.addEventListener('load', resolve, { once: true });
-          image.addEventListener('error', resolve, { once: true });
-          setTimeout(resolve, 2500);
-        })));
-      });
-      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+
 
         const layout = await page.evaluate(() => {
           const viewport = window.innerWidth;
@@ -90,6 +78,19 @@ test('capture full-page desktop and mobile evidence for all pages', async ({ pag
     for (const route of pages) {
       await page.goto(route.path, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main')).toBeVisible();
+      await page.addStyleTag({
+        content: '.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}',
+      });
+      await page.evaluate(async () => {
+        const images = [...document.querySelectorAll('img[loading="lazy"]')];
+        images.forEach((image) => { image.loading = 'eager'; });
+        await Promise.all(images.map((image) => image.complete ? Promise.resolve() : new Promise((resolve) => {
+          image.addEventListener('load', resolve, { once: true });
+          image.addEventListener('error', resolve, { once: true });
+          setTimeout(resolve, 2500);
+        })));
+      });
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       const fileName = `${width}px-${route.slug}.png`;
       await page.screenshot({
         path: testInfo.outputPath(fileName),
