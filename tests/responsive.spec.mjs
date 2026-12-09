@@ -8,6 +8,7 @@ const pages = [
   { path: '/informasi-publik.html', slug: 'informasi-publik', title: /Informasi Publik DPRD Kalbar/ },
   { path: '/agenda.html', slug: 'agenda', title: /Agenda — DPRD Kalimantan Barat/ },
   { path: '/legislasi.html', slug: 'legislasi', title: /Legislasi — DPRD Kalimantan Barat/ },
+  { path: '/baca-berita.html?id=kunjungan-prolegma-mpm', slug: 'pembaca-berita', title: /Baca Berita — DPRD Kalimantan Barat/ },
 ];
 
 const viewportWidths = [320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, 2560];
@@ -26,45 +27,84 @@ test.describe('responsive layout across common device widths', () => {
           const viewport = window.innerWidth;
           const documentWidth = document.documentElement.scrollWidth;
           const bodyWidth = document.body.scrollWidth;
-          const selectors = [
-            'header',
-            '.utility-inner',
-            '.brand',
-            '.brand-mark img',
-            '.nav-actions',
-            'main',
-            'footer',
-            '.container',
-            '.nav-wrap',
-            '.main-nav',
-            '.hero',
-            '.hero-video-background',
-            '.hero-layout',
-            '.hero-slides',
-            '.hero-bottom',
-            '.hero-controls',
-            '.news-archive-item',
-            '.leader-detail-card',
-            '.channel-card',
-            '.resource-secondary',
-          ];
-          const elements = [...document.querySelectorAll(selectors.join(','))];
-          const offenders = elements.flatMap((element) => {
+          const allElements = [...document.body.querySelectorAll('*')];
+          const rounded = (value) => Math.round(value * 10) / 10;
+          const clipModes = new Set(['hidden', 'clip', 'auto', 'scroll']);
+          const offenders = allElements.flatMap((element) => {
             const style = getComputedStyle(element);
             const rect = element.getBoundingClientRect();
             if (style.display === 'none' || style.visibility === 'hidden' || rect.width === 0) return [];
-            if (element.closest('[aria-hidden="true"]')) return [];
-            if (rect.left < -1 || rect.right > viewport + 1) {
-              return [{
+            let clipAncestor = null;
+            for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+              const parentStyle = getComputedStyle(parent);
+              if (clipModes.has(parentStyle.overflowX)) {
+                const parentRect = parent.getBoundingClientRect();
+                clipAncestor = {
+                  tag: parent.tagName.toLowerCase(),
+                  className: typeof parent.className === 'string' ? parent.className : '',
+                  overflowX: parentStyle.overflowX,
+                  left: rounded(parentRect.left),
+                  right: rounded(parentRect.right),
+                  clientWidth: parent.clientWidth,
+                  scrollWidth: parent.scrollWidth,
+                };
+                break;
+              }
+            }
+            if (rect.left >= -1 && rect.right <= viewport + 1) return [];
+            return [{
+              tag: element.tagName.toLowerCase(),
+              className: typeof element.className === 'string' ? element.className : '',
+              id: element.id || '',
+              left: rounded(rect.left),
+              right: rounded(rect.right),
+              width: rounded(rect.width),
+              position: style.position,
+              overflowX: style.overflowX,
+              scrollWidth: element.scrollWidth,
+              clientWidth: element.clientWidth,
+              clipAncestor,
+            }];
+          }).sort((a, b) => b.right - a.right).slice(0, 30);
+          const scrollOwners = [document.documentElement, document.body, ...allElements]
+            .filter((element) => element.scrollWidth > element.clientWidth + 1)
+            .map((element) => {
+              const rect = element.getBoundingClientRect();
+              const style = getComputedStyle(element);
+              return {
                 tag: element.tagName.toLowerCase(),
                 className: typeof element.className === 'string' ? element.className : '',
-                left: Math.round(rect.left * 10) / 10,
-                right: Math.round(rect.right * 10) / 10,
-              }];
-            }
-            return [];
-          });
-          return { viewport, documentWidth, bodyWidth, offenders };
+                id: element.id || '',
+                left: rounded(rect.left),
+                right: rounded(rect.right),
+                clientWidth: element.clientWidth,
+                scrollWidth: element.scrollWidth,
+                overflowX: style.overflowX,
+                position: style.position,
+              };
+            }).sort((a, b) => (b.scrollWidth - b.clientWidth) - (a.scrollWidth - a.clientWidth)).slice(0, 30);
+          const pseudoOverflow = allElements.flatMap((element) => ['::before', '::after'].flatMap((pseudo) => {
+            const style = getComputedStyle(element, pseudo);
+            if (style.content === 'none' || style.content === 'normal' || style.display === 'none') return [];
+            const host = element.getBoundingClientRect();
+            const width = Number.parseFloat(style.width);
+            const left = Number.parseFloat(style.left);
+            const right = Number.parseFloat(style.right);
+            if (style.position !== 'absolute' && style.position !== 'fixed') return [];
+            const pseudoLeft = Number.isFinite(left) ? host.left + left : Number.isFinite(right) && Number.isFinite(width) ? host.right - right - width : host.left;
+            const pseudoRight = Number.isFinite(width) ? pseudoLeft + width : host.right;
+            if (pseudoLeft >= -1 && pseudoRight <= viewport + 1) return [];
+            return [{
+              host: element.tagName.toLowerCase() + (typeof element.className === 'string' && element.className ? '.' + String(element.className).trim().replace(/\\s+/g, '.') : ''),
+              pseudo,
+              left: rounded(pseudoLeft),
+              right: rounded(pseudoRight),
+              width: style.width,
+              position: style.position,
+              transform: style.transform,
+            }];
+          }));
+          return { viewport, documentWidth, bodyWidth, offenders, scrollOwners, pseudoOverflow: pseudoOverflow.slice(0, 20) };
         });
 
         expect(layout.documentWidth, `${route.path} at ${width}px: document width; layout=${JSON.stringify(layout)}`).toBeLessThanOrEqual(width);

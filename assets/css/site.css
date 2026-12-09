@@ -537,3 +537,7 @@ body{font-size:15px;line-height:1.72;color:var(--ink);background:var(--paper)}
  .nav-actions{gap:8px}
  .nav-source{padding:10px 12px}
 }
+
+/* Filtering state must take precedence over component display:grid/display:flex declarations. */
+.portal-page [data-portal-card][hidden],
+.portal-page .portal-empty[hidden]{display:none!important}
