@@ -548,3 +548,8 @@ body{font-size:15px;line-height:1.72;color:var(--ink);background:var(--paper)}
 @media(max-width:860px){
  .intro-layout{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Contain the intentional horizontal reveal motion within the intro section.
+   This prevents off-canvas animation frames from widening the page scroll area. */
+.intro-section{overflow-x:clip;overflow-y:visible}

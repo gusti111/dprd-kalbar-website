@@ -8,7 +8,7 @@ const pages = [
   { path: '/informasi-publik.html', slug: 'informasi-publik', title: /Informasi Publik DPRD Kalbar/ },
   { path: '/agenda.html', slug: 'agenda', title: /Agenda — DPRD Kalimantan Barat/ },
   { path: '/legislasi.html', slug: 'legislasi', title: /Legislasi — DPRD Kalimantan Barat/ },
-  { path: '/baca-berita.html?id=kunjungan-prolegma-mpm', slug: 'pembaca-berita', title: /Baca Berita — DPRD Kalimantan Barat/ },
+  { path: '/baca-berita.html?id=kunjungan-prolegma-mpm', slug: 'pembaca-berita', title: /Kunjungan Program Legislatif Mahasiswa MPM POLNEP — DPRD Kalimantan Barat/ },
 ];
 
 const viewportWidths = [320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, 2560];
