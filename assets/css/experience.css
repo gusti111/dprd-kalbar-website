@@ -40,3 +40,11 @@
 @media(max-width:820px){.hero-video-panel{min-height:190px}.reader-layout{grid-template-columns:1fr;gap:24px}.reader-source{position:static;order:-1}.reader-article p{font-size:16px}}
 @media(max-width:560px){.hero-video-panel{min-height:170px}.photo-gallery-grid>.photo-story-card{flex-basis:86vw}.gallery-controls{margin-top:6px}.media-dialog-inner{padding:10px}}
 @media(prefers-reduced-motion:reduce){.photo-gallery-grid{scroll-behavior:auto}}
+
+/* Varied entrance directions for a less repetitive editorial rhythm */
+@keyframes emblem-intro{0%{opacity:0;transform:translateY(-9px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.brand-mark img{animation:emblem-intro .8s cubic-bezier(.22,1,.36,1) both}
+.intro-image-wrap.reveal,.photo-story-card:nth-child(odd).reveal,.section-heading.reveal{transform:translateX(-34px)}
+.intro-copy.reveal,.photo-story-card:nth-child(even).reveal,.hero-video-panel.reveal{transform:translateX(34px)}
+.intro-image-wrap.reveal.is-visible,.intro-copy.reveal.is-visible,.photo-story-card.reveal.is-visible,.section-heading.reveal.is-visible,.hero-video-panel.reveal.is-visible{transform:translateX(0)}
+@media(prefers-reduced-motion:reduce){.brand-mark img{animation:none}.intro-image-wrap.reveal,.intro-copy.reveal,.photo-story-card.reveal,.section-heading.reveal,.hero-video-panel.reveal{transform:none}}
