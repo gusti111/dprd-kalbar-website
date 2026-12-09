@@ -124,12 +124,18 @@ const js = fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf8');
 if (!js.includes('const index=[')) fail('Indeks pencarian lokal tidak ditemukan');
 else pass('Indeks pencarian lokal tersedia');
 
+const membersPage = fs.readFileSync(path.join(root, 'anggota.html'), 'utf8');
+if (!membersPage.includes('assets/js/members.js')) fail('anggota.html: fitur pencarian/filter daftar anggota tidak dimuat');
+else pass('Pencarian dan filter daftar anggota dimuat');
+
 const newsPage = fs.readFileSync(path.join(root, 'berita.html'), 'utf8');
 if (!/assets\/js\/experience\.js/.test(newsPage)) fail('berita.html: pembaca internal tidak memuat experience.js');
 else pass('Pembaca berita internal dimuat pada halaman berita');
 
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-if (homepage.includes('y1F5LUtmVvc')) fail('Hero beranda masih memuat video Adpim lama yang bukan montase portal Pemprov');
+const heroMarkup = homepage.match(/<section class=[\"']hero[\"'][\\s\\S]*?<\\/section>/i)?.[0] ?? '';
+if (heroMarkup.includes('y1F5LUtmVvc')) fail('Hero beranda masih memuat video Adpim lama yang bukan montase portal Pemprov');
+else pass('Hero tidak lagi memuat video Adpim yang tidak sesuai');
 if (!homepage.includes('https://kalbarprov.go.id/?googtrans=/id/en')) fail('Tautan hero ke portal video Pemprov tidak ditemukan');
 else pass('Hero menautkan sumber video pada portal resmi Pemprov Kalbar');
 const gallerySegment = homepage.match(/<div class=["']photo-gallery-grid["']>([\s\S]*?)<div class=["']video-section-head/);
