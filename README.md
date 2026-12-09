@@ -117,7 +117,7 @@ npx playwright install chromium
 npm test
 ```
 
-Pemeriksaan otomatis mencakup tujuh halaman publik pada 15 lebar viewport (320–2560 px), navigasi mobile, pencarian lokal, slider, pemuatan lambang, galeri, video, scroll reveal, dan preferensi reduced-motion. Screenshot halaman penuh pada lebar 390 px dan 1440 px dibuat sebagai bukti visual pada direktori output Playwright lokal.
+Pemeriksaan otomatis mencakup delapan halaman publik pada 15 lebar viewport (320–2560 px), navigasi mobile, pencarian lokal, slider, pemuatan lambang, galeri, video, scroll reveal, dan preferensi reduced-motion. Screenshot halaman penuh pada lebar 390 px dan 1440 px dibuat sebagai bukti visual pada direktori output Playwright lokal.
 
 ## Hosting
 
