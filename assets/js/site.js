@@ -11,7 +11,7 @@ if(hero&&slides.length>1){
   const play=()=>{if(!mediaSlides[active]?.contains(video)||paused||document.hidden){video.pause();video.classList.remove('is-ready');return}video.play().then(()=>{if(mediaSlides[active]?.contains(video)&&!paused&&!document.hidden)video.classList.add('is-ready');else{video.pause();video.classList.remove('is-ready')}}).catch(()=>video.classList.remove('is-ready'))};
   if(video.dataset.loaded==='true'){play();return}
   if(videoCheck)return;
-  const source=video.dataset.src;if(!source)return;
+  const source=video.dataset.localVideo;if(!source)return;
   videoCheck=fetch(source,{method:'HEAD',cache:'no-store'}).then(response=>{
    if(!response.ok){video.dataset.unavailable='true';return}
    if(!mediaSlides[active]?.contains(video)||paused||document.hidden)return;
