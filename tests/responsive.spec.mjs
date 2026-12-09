@@ -203,10 +203,14 @@ test('reduced motion preference disables automatic carousel playback', async ({ 
 test('homepage embeds a muted hero video and exposes an in-page player popup', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const hero = page.locator('.hero-video-panel');
+  const hero = page.locator('.hero-video-background');
   await expect(hero).toBeVisible();
   await expect(hero.locator('iframe')).toHaveAttribute('src', /autoplay=1&mute=1/);
-  await hero.locator('.hero-video-open').click();
+  const heroBox = await page.locator('.hero').boundingBox();
+  const videoBox = await hero.locator('iframe').boundingBox();
+  expect(videoBox.width).toBeGreaterThanOrEqual(heroBox.width);
+  expect(videoBox.height).toBeGreaterThanOrEqual(heroBox.height);
+  await page.locator('.hero-media-action .hero-video-open').click();
   await expect(page.locator('dialog.media-dialog')).toBeVisible();
   await expect(page.locator('dialog.media-dialog iframe')).toHaveAttribute('src', /autoplay=1/);
   await page.locator('.media-dialog-close').click();
