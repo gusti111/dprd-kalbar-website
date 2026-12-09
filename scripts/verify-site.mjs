@@ -6,6 +6,7 @@ const pages = [
   'index.html',
   'profil.html',
   'pimpinan.html',
+  'anggota.html',
   'berita.html',
   'informasi-publik.html',
   'agenda.html',
@@ -15,6 +16,7 @@ const pages = [
 const requiredAssets = [
   'assets/css/site.css',
   'assets/js/site.js',
+  'assets/js/members.js',
   'assets/css/experience.css',
   'assets/js/experience.js',
   'assets/js/portal.js',
@@ -53,7 +55,9 @@ for (const page of pages) {
       fail(page + ': Open Graph ' + property + ' tidak ada');
     }
   }
-  if (/akcaya-logo\.png/i.test(html)) fail(page + ': logo masih bergantung pada host eksternal');
+  if (!/https:\/\/diskominfo\.kalbarprov\.go\.id\/akcaya-logo\.png/i.test(html)) {
+    fail(page + ': rujukan gambar lambang AKCAYA resmi tidak ditemukan');
+  } else pass('Rujukan lambang AKCAYA ditemukan: ' + page);
   if ((html.match(/<main\b/gi) ?? []).length !== 1) fail(`${page}: harus memiliki tepat satu elemen main`);
   if (duplicateIds.length) fail(`${page}: ID ganda: ${[...new Set(duplicateIds)].join(', ')}`);
 
@@ -125,6 +129,9 @@ if (!/assets\/js\/experience\.js/.test(newsPage)) fail('berita.html: pembaca int
 else pass('Pembaca berita internal dimuat pada halaman berita');
 
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+if (homepage.includes('y1F5LUtmVvc')) fail('Hero beranda masih memuat video Adpim lama yang bukan montase portal Pemprov');
+if (!homepage.includes('https://kalbarprov.go.id/?googtrans=/id/en')) fail('Tautan hero ke portal video Pemprov tidak ditemukan');
+else pass('Hero menautkan sumber video pada portal resmi Pemprov Kalbar');
 const gallerySegment = homepage.match(/<div class=["']photo-gallery-grid["']>([\s\S]*?)<div class=["']video-section-head/);
 const galleryCards = gallerySegment ? (gallerySegment[1].match(/<article class=["']photo-story-card\b/g) ?? []).length : 0;
 if (galleryCards !== 6) fail('Galeri homepage: harus memiliki 6 kartu dalam satu wrapper, ditemukan ' + galleryCards);
