@@ -21,7 +21,7 @@ Website ini dikelola secara independen dan **bukan situs resmi DPRD atau Sekreta
 
 ## Arah desain dan pengalaman pengguna
 
-- Lambang AKCAYA ditampilkan dengan rasio asli dan ukuran yang dikunci pada header/footer agar tidak menutupi teks.
+- Lambang AKCAYA memakai aset PNG yang ditautkan langsung dari galeri resmi Diskominfo Provinsi Kalimantan Barat; rasio asli dipertahankan, tanpa crop, filter, atau distorsi pada header, footer, panel beranda, dan favicon.
 - Palet hijau, putih gading, dan emas dengan tipografi editorial serta ruang antarbagian yang lebih seimbang.
 - Hero slider, kontrol sentuh, navigasi mobile, pencarian lokal, indikator progres halaman, tombol kembali ke atas, dan scroll reveal yang dapat muncul kembali.
 - Galeri dokumentasi dengan kredit, tanggal, dan tautan langsung ke sumber.
@@ -74,9 +74,11 @@ Sumber utama yang diperiksa pada 9 Desember 2026 adalah [Situs Sekretariat DPRD 
 
 ## Kredit, hak pakai, dan batas editorial
 
+- Aset lambang AKCAYA: [Galeri Diskominfo Provinsi Kalimantan Barat](https://diskominfo.kalbarprov.go.id/galeri/2023-08-18-10-27-46/) (tautan gambar: `https://diskominfo.kalbarprov.go.id/akcaya-logo.png`).
+
 Tautan sumber dan kredit disertakan pada kartu foto/video agar asal publikasi dapat ditelusuri. Atribusi tidak otomatis memberikan hak penggunaan ulang. Sebelum website dipakai sebagai kanal institusi atau media dipindahkan/digandakan untuk distribusi lain, pastikan izin penggunaan foto dan video kepada masing-masing penerbit/pemilik.
 
-File lambang AKCAYA di `assets/images/lambang-akcaya.webp` berasal dari gambar yang diberikan dalam percakapan. Penggunaan lambang sebagai identitas resmi tetap memerlukan persetujuan dari pihak yang berwenang.
+Lambang AKCAYA pada antarmuka merujuk ke aset `https://diskominfo.kalbarprov.go.id/akcaya-logo.png` yang ditautkan dari galeri resmi Diskominfo Kalbar. Website ini tetap merupakan prototipe independen; penggunaan lambang sebagai identitas resmi DPRD memerlukan persetujuan pihak berwenang.
 
 Jangan menyajikan susunan pimpinan dari publikasi 2024 sebagai data aktif tanpa pemeriksaan ulang. Jangan menambahkan agenda, angka, statistik, daftar anggota/komisi/fraksi, atau informasi baru tanpa sumber publik yang dapat diperiksa. DPRD dan Sekretariat DPRD adalah entitas yang berbeda.
 
