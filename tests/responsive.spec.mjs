@@ -4,6 +4,7 @@ const pages = [
   { path: '/', slug: 'beranda', title: /DPRD Kalimantan Barat/ },
   { path: '/profil.html', slug: 'profil', title: /Profil DPRD Kalbar/ },
   { path: '/pimpinan.html', slug: 'pimpinan', title: /Pimpinan DPRD Kalbar/ },
+  { path: '/anggota.html', slug: 'anggota', title: /Anggota DPRD Kalbar/ },
   { path: '/berita.html', slug: 'berita', title: /Berita DPRD Kalbar/ },
   { path: '/informasi-publik.html', slug: 'informasi-publik', title: /Informasi Publik DPRD Kalbar/ },
   { path: '/agenda.html', slug: 'agenda', title: /Agenda — DPRD Kalimantan Barat/ },
