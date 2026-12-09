@@ -8,6 +8,7 @@ const pages = [
   { path: '/informasi-publik.html', slug: 'informasi-publik', title: /Informasi Publik DPRD Kalbar/ },
   { path: '/agenda.html', slug: 'agenda', title: /Agenda — DPRD Kalimantan Barat/ },
   { path: '/legislasi.html', slug: 'legislasi', title: /Legislasi — DPRD Kalimantan Barat/ },
+  { path: '/baca-berita.html?id=kunjungan-prolegma-mpm', slug: 'pembaca-berita', title: /Kunjungan Program Legislatif Mahasiswa MPM POLNEP — DPRD Kalimantan Barat/ },
 ];
 
 const viewportWidths = [320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, 2560];
@@ -26,40 +27,104 @@ test.describe('responsive layout across common device widths', () => {
           const viewport = window.innerWidth;
           const documentWidth = document.documentElement.scrollWidth;
           const bodyWidth = document.body.scrollWidth;
-          const selectors = [
-            'header',
-            'main',
-            'footer',
-            '.container',
-            '.nav-wrap',
-            '.main-nav',
-            '.hero-layout',
-            '.hero-bottom',
-            '.news-archive-item',
-            '.leader-detail-card',
-            '.channel-card',
-            '.resource-secondary',
-          ];
-          const elements = [...document.querySelectorAll(selectors.join(','))];
-          const offenders = elements.flatMap((element) => {
+          const allElements = [...document.body.querySelectorAll('*')];
+          const rounded = (value) => Math.round(value * 10) / 10;
+          const clipModes = new Set(['hidden', 'clip', 'auto', 'scroll']);
+          const offenders = allElements.flatMap((element) => {
             const style = getComputedStyle(element);
             const rect = element.getBoundingClientRect();
             if (style.display === 'none' || style.visibility === 'hidden' || rect.width === 0) return [];
-            if (element.closest('[aria-hidden="true"]')) return [];
-            if (rect.left < -1 || rect.right > viewport + 1) {
-              return [{
+            let clipAncestor = null;
+            for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+              const parentStyle = getComputedStyle(parent);
+              if (clipModes.has(parentStyle.overflowX)) {
+                const parentRect = parent.getBoundingClientRect();
+                clipAncestor = {
+                  tag: parent.tagName.toLowerCase(),
+                  className: typeof parent.className === 'string' ? parent.className : '',
+                  overflowX: parentStyle.overflowX,
+                  left: rounded(parentRect.left),
+                  right: rounded(parentRect.right),
+                  clientWidth: parent.clientWidth,
+                  scrollWidth: parent.scrollWidth,
+                };
+                break;
+              }
+            }
+            // Ignore elements intentionally outside the viewport but clipped by a scroll or clipping ancestor.
+            if ((rect.left >= -1 && rect.right <= viewport + 1) || clipAncestor) return [];
+            return [{
+              tag: element.tagName.toLowerCase(),
+              className: typeof element.className === 'string' ? element.className : '',
+              id: element.id || '',
+              left: rounded(rect.left),
+              right: rounded(rect.right),
+              width: rounded(rect.width),
+              position: style.position,
+              overflowX: style.overflowX,
+              scrollWidth: element.scrollWidth,
+              clientWidth: element.clientWidth,
+              clipAncestor,
+            }];
+          }).sort((a, b) => b.right - a.right).slice(0, 30);
+          const scrollOwners = [document.documentElement, document.body, ...allElements]
+            .filter((element) => element.scrollWidth > element.clientWidth + 1)
+            .map((element) => {
+              const rect = element.getBoundingClientRect();
+              const style = getComputedStyle(element);
+              return {
                 tag: element.tagName.toLowerCase(),
                 className: typeof element.className === 'string' ? element.className : '',
-                left: Math.round(rect.left * 10) / 10,
-                right: Math.round(rect.right * 10) / 10,
-              }];
-            }
-            return [];
-          });
-          return { viewport, documentWidth, bodyWidth, offenders };
+                id: element.id || '',
+                left: rounded(rect.left),
+                right: rounded(rect.right),
+                clientWidth: element.clientWidth,
+                scrollWidth: element.scrollWidth,
+                overflowX: style.overflowX,
+                position: style.position,
+              };
+            }).sort((a, b) => (b.scrollWidth - b.clientWidth) - (a.scrollWidth - a.clientWidth)).slice(0, 30);
+          const uncontainedOverflowSources = allElements.flatMap((element) => {
+            const rect = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            if (style.overflowX !== 'visible' || element.scrollWidth <= element.clientWidth + 1) return [];
+            if (rect.left + element.scrollWidth <= viewport + 1) return [];
+            return [{
+              tag: element.tagName.toLowerCase(),
+              className: typeof element.className === 'string' ? element.className : '',
+              id: element.id || '',
+              left: rounded(rect.left),
+              right: rounded(rect.right),
+              clientWidth: element.clientWidth,
+              scrollWidth: element.scrollWidth,
+              contentRight: rounded(rect.left + element.scrollWidth),
+            }];
+          }).sort((a, b) => b.contentRight - a.contentRight).slice(0, 20);
+          const pseudoOverflow = allElements.flatMap((element) => ['::before', '::after'].flatMap((pseudo) => {
+            const style = getComputedStyle(element, pseudo);
+            if (style.content === 'none' || style.content === 'normal' || style.display === 'none') return [];
+            const host = element.getBoundingClientRect();
+            const width = Number.parseFloat(style.width);
+            const left = Number.parseFloat(style.left);
+            const right = Number.parseFloat(style.right);
+            if (style.position !== 'absolute' && style.position !== 'fixed') return [];
+            const pseudoLeft = Number.isFinite(left) ? host.left + left : Number.isFinite(right) && Number.isFinite(width) ? host.right - right - width : host.left;
+            const pseudoRight = Number.isFinite(width) ? pseudoLeft + width : host.right;
+            if (pseudoLeft >= -1 && pseudoRight <= viewport + 1) return [];
+            return [{
+              host: element.tagName.toLowerCase() + (typeof element.className === 'string' && element.className ? '.' + String(element.className).trim().replace(/\\s+/g, '.') : ''),
+              pseudo,
+              left: rounded(pseudoLeft),
+              right: rounded(pseudoRight),
+              width: style.width,
+              position: style.position,
+              transform: style.transform,
+            }];
+          }));
+          return { viewport, documentWidth, bodyWidth, offenders, scrollOwners, uncontainedOverflowSources, pseudoOverflow: pseudoOverflow.slice(0, 20) };
         });
 
-        expect(layout.documentWidth, `${route.path} at ${width}px: document width`).toBeLessThanOrEqual(width);
+        expect(layout.documentWidth, `${route.path} at ${width}px: document width; layout=${JSON.stringify(layout)}`).toBeLessThanOrEqual(width);
         expect(layout.bodyWidth, `${route.path} at ${width}px: body width`).toBeLessThanOrEqual(width);
         expect(layout.offenders, `${route.path} at ${width}px: visible layout elements outside viewport`).toEqual([]);
 
@@ -127,13 +192,13 @@ test('hero carousel controls update the active slide and pause state', async ({ 
   await expect(page.locator('#hero-pause')).toHaveAttribute('aria-label', 'Lanjutkan slider otomatis');
 });
 
-test('the AKCAYA regional emblem loads in each page header and footer', async ({ page }) => {
+test('the self-hosted project mark loads in each page header and footer', async ({ page }) => {
   for (const route of pages) {
     await page.goto(route.path, { waitUntil: 'domcontentloaded' });
     for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
       const emblem = page.locator(selector);
       await expect(emblem).toBeVisible();
-      await expect(emblem).toHaveAttribute('src', 'https://diskominfo.kalbarprov.go.id/akcaya-logo.png');
+      await expect(emblem).toHaveAttribute('src', 'favicon.svg');
       await expect.poll(async () => emblem.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
   }
@@ -152,7 +217,7 @@ test('scroll reveal hides on exit and replays when the content enters again', as
 });
 
 
-test('AKCAYA emblem dimensions stay contained in the brand area', async ({ page }) => {
+test('the local project mark stays contained in the brand area', async ({ page }) => {
   for (const route of pages) {
     await page.goto(route.path, { waitUntil: 'domcontentloaded' });
     for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
@@ -221,7 +286,7 @@ test('homepage photo gallery has working controls and in-page lightbox', async (
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const gallery = page.locator('.photo-gallery-grid');
-  await expect(gallery.locator('.photo-story-card')).toHaveCount(5);
+  await expect(gallery.locator('.photo-story-card')).toHaveCount(6);
   await expect(page.locator('.gallery-controls')).toBeVisible();
   await page.locator('[data-gallery-next]').click();
   await expect.poll(() => gallery.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
@@ -264,4 +329,50 @@ test('leadership directory shows photo attribution and footer social links', asy
   await expect(page.locator('.leader-photo-source')).toHaveCount(4);
   await expect(page.locator('footer a[href="https://www.instagram.com/dprd.kalbar/"]')).toBeVisible();
   await expect(page.locator('footer a[href="https://id.linkedin.com/company/dprd-provinsi-kalimantan-barat"]')).toBeVisible();
+});
+
+test('all ten 2026 news cards open the matching internal reader and preserve the original source URL', async ({ page }) => {
+  await page.goto('/berita.html', { waitUntil: 'domcontentloaded' });
+  const cards = page.locator('.news-card-grid .news-archive-card');
+  await expect(cards).toHaveCount(10);
+  for (let index = 0; index < 10; index += 1) {
+    const sourceLink = cards.nth(index).locator('a').first();
+    const sourceUrl = await sourceLink.getAttribute('href');
+    expect(sourceUrl).toMatch(/^https:\/\/dprd\.kalbarprov\.go\.id\/berita\//);
+    const slug = new URL(sourceUrl).pathname.split('/').filter(Boolean).at(-1);
+    await sourceLink.click();
+    const expectedReaderUrl = new URL('baca-berita.html?id=' + encodeURIComponent(slug), page.url()).href;
+    await expect(page).toHaveURL(expectedReaderUrl);
+    await expect(page.locator('#reader-title')).toBeVisible();
+    await expect(page.locator('#reader-summary')).toBeVisible();
+    await expect(page.locator('#reader-source')).toHaveAttribute('href', sourceUrl);
+    if (index < 9) await page.goto('/berita.html', { waitUntil: 'domcontentloaded' });
+  }
+});
+
+test('mobile navigation is keyboard operable and closes with Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const toggle = page.locator('.mobile-toggle');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.main-nav')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('failed content images switch to the local accessible fallback asset', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => {
+    const image = document.createElement('img');
+    image.id = 'qa-broken-image';
+    image.alt = 'Foto dokumentasi uji';
+    image.src = '/missing-image-for-fallback-test.png';
+    document.body.append(image);
+  });
+  const image = page.locator('#qa-broken-image');
+  await expect(image).toHaveAttribute('src', /assets\/images\/image-unavailable\.svg/);
+  await expect(image).toHaveAttribute('alt', /Gambar tidak tersedia/);
+  await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
 });
