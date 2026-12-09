@@ -125,6 +125,29 @@ test('hero carousel controls update the active slide and pause state', async ({ 
   await expect(page.locator('#hero-pause')).toHaveAttribute('aria-label', 'Lanjutkan slider otomatis');
 });
 
+test('the AKCAYA regional emblem loads in each page header and footer', async ({ page }) => {
+  for (const route of pages) {
+    await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+    for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
+      const emblem = page.locator(selector);
+      await expect(emblem).toBeVisible();
+      await expect.poll(async () => emblem.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+    }
+  }
+});
+
+test('scroll reveal hides on exit and replays when the content enters again', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const target = page.locator('.photo-story-card').first();
+  await target.scrollIntoViewIfNeeded();
+  await expect(target).toHaveClass(/is-visible/);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(target).not.toHaveClass(/is-visible/);
+  await target.scrollIntoViewIfNeeded();
+  await expect(target).toHaveClass(/is-visible/);
+});
+
 test('reduced motion preference disables automatic carousel playback', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
