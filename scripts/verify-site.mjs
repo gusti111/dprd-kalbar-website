@@ -8,11 +8,13 @@ const pages = [
   'pimpinan.html',
   'berita.html',
   'informasi-publik.html',
+  'baca-berita.html',
 ];
 const requiredAssets = [
   'assets/css/site.css',
   'assets/js/site.js',
-  'assets/images/lambang-akcaya.webp',
+  'assets/css/experience.css',
+  'assets/js/experience.js',
 ];
 const errors = [];
 const pass = (message) => console.log(`✓ ${message}`);
@@ -83,8 +85,10 @@ for (const page of pages) {
   if (duplicateIds.length === 0) pass(`Struktur dasar valid: ${page}`);
 }
 
-const cssFile = path.join(root, 'assets/css/site.css');
-if (fs.existsSync(cssFile)) {
+const cssFiles = ['assets/css/site.css', 'assets/css/experience.css'];
+for (const cssPath of cssFiles) {
+  const cssFile = path.join(root, cssPath);
+  if (!fs.existsSync(cssFile)) continue;
   const css = fs.readFileSync(cssFile, 'utf8');
   const opens = (css.match(/{/g) ?? []).length;
   const closes = (css.match(/}/g) ?? []).length;
