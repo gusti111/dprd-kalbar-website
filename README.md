@@ -25,13 +25,13 @@ Website ini dikelola secara independen dan **bukan situs resmi DPRD atau Sekreta
 
 - Lambang AKCAYA memakai aset PNG yang ditautkan langsung dari galeri resmi Diskominfo Provinsi Kalimantan Barat; rasio asli dipertahankan, tanpa crop, filter, atau distorsi pada header, footer, panel beranda, dan favicon.
 - Palet hijau, putih gading, dan emas dengan tipografi editorial serta ruang antarbagian yang lebih seimbang.
-- Hero slider, kontrol sentuh, navigasi mobile, pencarian lokal, indikator progres halaman, tombol kembali ke atas, dan scroll reveal yang dapat muncul kembali.
+- Hybrid media carousel full-bleed: video HTML5 lokal dengan poster fallback, foto dokumentasi bersumber, kontrol slide, jeda/resume, dan fallback reduced-motion.
 - Galeri dokumentasi dengan kredit, tanggal, dan tautan langsung ke sumber.
 - Halaman pimpinan dengan foto dan atribusi sumber pada setiap kartu.
 - Arsip agenda yang membedakan tanggal kegiatan dari tanggal terbit berita.
 - Direktori legislasi dengan akses ke dokumen Propemperda dan rekaman JDIH.
 - Footer dengan tautan Instagram dan LinkedIn DPRD Kalbar yang ditemukan dari rujukan publik.
-- Dua video arsip dari kanal pemerintah menggunakan embed privasi `youtube-nocookie`.
+- Video arsip pada halaman berita tetap menggunakan embed privasi `youtube-nocookie`; hero tidak lagi memuat iframe YouTube sebagai background.
 - Layout menyesuaikan desktop, tablet, dan ponsel serta menghormati `prefers-reduced-motion`.
 
 ## Sumber informasi
@@ -122,3 +122,8 @@ Halaman agenda hanya memuat arsip kegiatan yang memiliki publikasi sumber. Jadwa
 Footer menautkan Instagram `@dprd.kalbar` dan halaman LinkedIn DPRD Provinsi Kalimantan Barat. Akun lain tidak ditambahkan tanpa sumber yang cukup jelas.
 
 Potret pada halaman pimpinan diambil dari publikasi media dan dokumentasi KPU dengan tautan atribusi. Atribusi tidak otomatis memberikan hak penggunaan ulang; konfirmasi izin kepada pemilik/penerbit sebelum prototipe digunakan secara kelembagaan.
+
+
+## Aset video hero
+
+Video latar HTML5 disiapkan pada path `assets/videos/hero-kalbar.mp4`, tetapi berkas video belum tersedia di repository. Sampai footage resmi diserahkan dan hak pakainya dikonfirmasi, hero menampilkan poster foto Gedung DPRD dari Wikimedia Commons berlisensi CC BY-SA 4.0. Rincian format, sumber visual, dan langkah pemasangan tercatat di [docs/HERO_MEDIA_ASSETS.md](docs/HERO_MEDIA_ASSETS.md).
