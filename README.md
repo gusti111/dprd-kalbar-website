@@ -93,7 +93,7 @@ npx playwright install chromium
 npm test
 ```
 
-Suite browser memeriksa lima halaman pada lebar 320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, dan 2560 piksel. Tes juga memeriksa navigasi mobile, pencarian Prolegma, kontrol slider, dan preferensi reduced-motion. GitHub Actions menyimpan screenshot serta laporan tes sebagai artifact saat workflow berjalan.
+Suite browser memeriksa lima halaman pada lebar 320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, dan 2560 piksel. Tes juga memeriksa navigasi mobile, pencarian Prolegma, kontrol slider, dan preferensi reduced-motion. Tes menghasilkan screenshot full-page beranda, profil, pimpinan, berita, dan informasi publik pada viewport 390px serta 1440px di direktori output Playwright lokal. GitHub Actions menjalankan pemeriksaan browser; unggahan artifact dinonaktifkan karena kuota penyimpanan Actions pada repository sedang penuh.
 
 Tes lebar viewport bukan pengganti pemeriksaan pada perangkat fisik. Periksa juga sentuhan, zoom sistem, orientasi, dan performa jaringan pada perangkat yang tersedia.
 
