@@ -35,7 +35,7 @@ Diperiksa pada 9 Desember 2026. Tanggal publikasi dan tanggal peristiwa dibedaka
 | Pembentukan pimpinan 2024–2029 | Publikasi 26 Nov 2024; sumpah/janji 25 Nov 2024 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/) |
 | Pelantikan 65 anggota DPRD | 30 Sep 2024; publikasi Diskominfo 30 Sep 2024 | [Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/berita/65-anggota-dprd-kalbar-periode-2024-2029-resmi-dilantik/) |
 
-## Foto dan video yang ditampilkan\n\nVideo sorotan beranda menggunakan rekaman rapat paripurna yang diterbitkan Adpim Prov Kalbar pada 9 Desember 2025 (`y1F5LUtmVvc`). Pemutaran latar dimulai dalam keadaan mute; pemutar dengan suara dibuka atas tindakan pengguna. Ini bukan siaran langsung.
+## Foto dan video yang ditampilkan\n\nVideo montase pada hero beranda merujuk ke portal resmi [Pemprov Kalbar](https://kalbarprov.go.id/?googtrans=/id/en). Hasil pembacaan publik yang tersedia tidak menampilkan URL berkas atau ID embed video pada hero tersebut. Karena itu, website ini menautkan ke sumber asli dan tidak menggantinya dengan video tunggal dari kanal lain. Video Adpim di bawah tetap dicatat sebagai arsip terpisah, bukan video hero.
 
 | Media | Sumber/tanggal | Cara penggunaan |
 |---|---|---|
