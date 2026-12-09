@@ -19,6 +19,7 @@ const requiredAssets = [
   'assets/js/experience.js',
   'assets/js/portal.js',
   'assets/css/portal.css',
+  'assets/images/image-unavailable.svg',
 ];
 const errors = [];
 const pass = (message) => console.log(`✓ ${message}`);
@@ -44,6 +45,15 @@ for (const page of pages) {
   if (!/<html\b[^>]*\blang=["']id["']/i.test(html)) fail(`${page}: atribut lang=id tidak ada`);
   if (!/<meta\b[^>]*name=["']viewport["']/i.test(html)) fail(`${page}: meta viewport tidak ada`);
   if (!/<title>[^<]+<\/title>/i.test(html)) fail(`${page}: title tidak ada`);
+  if (!/<meta\\b[^>]*name=['"]description['"]/i.test(html)) fail(page + ': meta description tidak ada');
+  for (const property of ['og:type', 'og:locale', 'og:site_name', 'og:title', 'og:description']) {
+    const quotedDouble = 'property="' + property + '"';
+    const quotedSingle = "property='" + property + "'";
+    if (!html.includes(quotedDouble) && !html.includes(quotedSingle)) {
+      fail(page + ': Open Graph ' + property + ' tidak ada');
+    }
+  }
+  if (/akcaya-logo\\.png/i.test(html)) fail(page + ': logo masih bergantung pada host eksternal');
   if ((html.match(/<main\b/gi) ?? []).length !== 1) fail(`${page}: harus memiliki tepat satu elemen main`);
   if (duplicateIds.length) fail(`${page}: ID ganda: ${[...new Set(duplicateIds)].join(', ')}`);
 
@@ -110,6 +120,15 @@ const js = fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf8');
 if (!js.includes('const index=[')) fail('Indeks pencarian lokal tidak ditemukan');
 else pass('Indeks pencarian lokal tersedia');
 
+const newsPage = fs.readFileSync(path.join(root, 'berita.html'), 'utf8');
+if (!/assets\\/js\\/experience\\.js/.test(newsPage)) fail('berita.html: pembaca internal tidak memuat experience.js');
+else pass('Pembaca berita internal dimuat pada halaman berita');
+
+const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const gallerySegment = homepage.match(/<div class=['"]photo-gallery-grid['"]>([\\s\\S]*?)<div class=['"]video-section-head/);
+const galleryCards = gallerySegment ? (gallerySegment[1].match(/<article class=['"]photo-story-card\\b/g) ?? []).length : 0;
+if (galleryCards !== 6) fail('Galeri homepage: harus memiliki 6 kartu dalam satu wrapper, ditemukan ' + galleryCards);
+else pass('Enam kartu dokumentasi berada dalam satu wrapper galeri');
 if (errors.length) {
   console.error('\nPemeriksaan struktur menemukan masalah:');
   for (const error of errors) console.error(`- ${error}`);

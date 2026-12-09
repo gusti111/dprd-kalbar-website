@@ -28,13 +28,21 @@ test.describe('responsive layout across common device widths', () => {
           const bodyWidth = document.body.scrollWidth;
           const selectors = [
             'header',
+            '.utility-inner',
+            '.brand',
+            '.brand-mark img',
+            '.nav-actions',
             'main',
             'footer',
             '.container',
             '.nav-wrap',
             '.main-nav',
+            '.hero',
+            '.hero-video-background',
             '.hero-layout',
+            '.hero-slides',
             '.hero-bottom',
+            '.hero-controls',
             '.news-archive-item',
             '.leader-detail-card',
             '.channel-card',
@@ -59,7 +67,7 @@ test.describe('responsive layout across common device widths', () => {
           return { viewport, documentWidth, bodyWidth, offenders };
         });
 
-        expect(layout.documentWidth, `${route.path} at ${width}px: document width`).toBeLessThanOrEqual(width);
+        expect(layout.documentWidth, `${route.path} at ${width}px: document width; layout=${JSON.stringify(layout)}`).toBeLessThanOrEqual(width);
         expect(layout.bodyWidth, `${route.path} at ${width}px: body width`).toBeLessThanOrEqual(width);
         expect(layout.offenders, `${route.path} at ${width}px: visible layout elements outside viewport`).toEqual([]);
 
@@ -105,6 +113,18 @@ test('mobile navigation opens, navigates, and closes', async ({ page }) => {
   }
 });
 
+test('mobile navigation is keyboard operable and closes with Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const toggle = page.locator('.mobile-toggle');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.main-nav')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('local search returns the verified Prolegma MPM publication', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -127,13 +147,13 @@ test('hero carousel controls update the active slide and pause state', async ({ 
   await expect(page.locator('#hero-pause')).toHaveAttribute('aria-label', 'Lanjutkan slider otomatis');
 });
 
-test('the AKCAYA regional emblem loads in each page header and footer', async ({ page }) => {
+test('the self-hosted project mark loads in each page header and footer', async ({ page }) => {
   for (const route of pages) {
     await page.goto(route.path, { waitUntil: 'domcontentloaded' });
     for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
       const emblem = page.locator(selector);
       await expect(emblem).toBeVisible();
-      await expect(emblem).toHaveAttribute('src', 'https://diskominfo.kalbarprov.go.id/akcaya-logo.png');
+      await expect(emblem).toHaveAttribute('src', 'favicon.svg');
       await expect.poll(async () => emblem.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
   }
@@ -152,7 +172,7 @@ test('scroll reveal hides on exit and replays when the content enters again', as
 });
 
 
-test('AKCAYA emblem dimensions stay contained in the brand area', async ({ page }) => {
+test('the local project mark stays contained in the brand area', async ({ page }) => {
   for (const route of pages) {
     await page.goto(route.path, { waitUntil: 'domcontentloaded' });
     for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
@@ -221,12 +241,66 @@ test('homepage photo gallery has working controls and in-page lightbox', async (
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const gallery = page.locator('.photo-gallery-grid');
-  await expect(gallery.locator('.photo-story-card')).toHaveCount(5);
+  await expect(gallery.locator('.photo-story-card')).toHaveCount(6);
   await expect(page.locator('.gallery-controls')).toBeVisible();
   await page.locator('[data-gallery-next]').click();
   await expect.poll(() => gallery.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
   await gallery.locator('.photo-story-image').first().click();
   await expect(page.locator('dialog.media-dialog img')).toBeVisible();
+});
+
+test('all ten 2026 news cards open the matching internal reader and preserve the original source URL', async ({ page }) => {
+  await page.goto('/berita.html', { waitUntil: 'domcontentloaded' });
+  const cards = page.locator('.news-card-grid .news-archive-card');
+  await expect(cards).toHaveCount(10);
+  for (let index = 0; index < 10; index += 1) {
+    const sourceLink = cards.nth(index).locator('a').first();
+    const sourceUrl = await sourceLink.getAttribute('href');
+    expect(sourceUrl).toMatch(/^https:\/\/dprd\.kalbarprov\.go\.id\/berita\//);
+    const slug = new URL(sourceUrl).pathname.split('/').filter(Boolean).at(-1);
+    await sourceLink.click();
+    await expect(page).toHaveURL(new RegExp('baca-berita\\.html\\?id=' + slug + '
+  await page.goto('/berita.html', { waitUntil: 'domcontentloaded' });
+  await page.locator('.news-archive-card a').first().click();
+  await expect(page).toHaveURL(/baca-berita\.html\?id=/);
+  await expect(page.locator('#reader-title')).toContainText('IKADIN');
+  await expect(page.locator('#reader-source')).toHaveAttribute('href', /dprd\.kalbarprov\.go\.id\/berita\//);
+  await expect(page.locator('#reader-summary')).toBeVisible();
+});
+
+
+test('agenda archive supports search and category filtering without presenting future schedules', async ({ page }) => {
+  await page.goto('/agenda.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.portal-event-card')).toHaveCount(7);
+  await expect(page.locator('.portal-disclaimer')).toContainText('bukan daftar agenda terkini');
+  await page.locator('[data-portal-category]').selectOption('Paripurna');
+  await expect(page.locator('.portal-event-card:visible')).toHaveCount(2);
+  await page.locator('[data-portal-search]').fill('KPK');
+  await expect(page.locator('.portal-event-card:visible')).toHaveCount(0);
+  await expect(page.locator('[data-portal-empty]')).toBeVisible();
+});
+
+test('legislation directory filters documents and keeps official source links', async ({ page }) => {
+  await page.goto('/legislasi.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.portal-document-card')).toHaveCount(6);
+  await page.locator('[data-portal-search]').fill('Propemperda');
+  await expect(page.locator('.portal-document-card:visible')).toHaveCount(1);
+  await expect(page.locator('.portal-document-card:visible a').first()).toHaveAttribute('href', /keputusan-dprd-no-11-th-2025/);
+});
+
+test('leadership directory shows photo attribution and footer social links', async ({ page }) => {
+  await page.goto('/pimpinan.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.leader-photo-card')).toHaveCount(4);
+  await expect(page.locator('.leader-photo-source')).toHaveCount(4);
+  await expect(page.locator('footer a[href="https://www.instagram.com/dprd.kalbar/"]')).toBeVisible();
+  await expect(page.locator('footer a[href="https://id.linkedin.com/company/dprd-provinsi-kalimantan-barat"]')).toBeVisible();
+});
+));
+    await expect(page.locator('#reader-title')).toBeVisible();
+    await expect(page.locator('#reader-summary')).toBeVisible();
+    await expect(page.locator('#reader-source')).toHaveAttribute('href', sourceUrl);
+    if (index < 9) await page.goto('/berita.html', { waitUntil: 'domcontentloaded' });
+  }
 });
 
 test('news cards open an internal reader and retain the original source link', async ({ page }) => {
@@ -264,4 +338,20 @@ test('leadership directory shows photo attribution and footer social links', asy
   await expect(page.locator('.leader-photo-source')).toHaveCount(4);
   await expect(page.locator('footer a[href="https://www.instagram.com/dprd.kalbar/"]')).toBeVisible();
   await expect(page.locator('footer a[href="https://id.linkedin.com/company/dprd-provinsi-kalimantan-barat"]')).toBeVisible();
+});
+
+
+test('failed content images switch to the local accessible fallback asset', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => {
+    const image = document.createElement('img');
+    image.id = 'qa-broken-image';
+    image.alt = 'Foto dokumentasi uji';
+    image.src = '/missing-image-for-fallback-test.png';
+    document.body.append(image);
+  });
+  const image = page.locator('#qa-broken-image');
+  await expect(image).toHaveAttribute('src', /assets\/images\/image-unavailable\.svg/);
+  await expect(image).toHaveAttribute('alt', /Gambar tidak tersedia/);
+  await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
 });
