@@ -502,7 +502,7 @@ body{font-size:15px;line-height:1.72;color:var(--ink);background:var(--paper)}
 .hero-description{max-width:640px;font-size:16px}
 .hero-media-action{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:27px;color:#ffffffb8}
 .hero-media-action>span{font-size:9px;font-weight:850;letter-spacing:.14em}
-.hero-media-action .hero-video-open{min-height:43px;padding:0 17px;border:1px solid #ffffff83;border-radius:3px;background:#ffffff13;color:#fff;font:750 10px var(--sans);cursor:pointer;backdrop-filter:blur(10px);transition:background .2s,color .2s,border-color .2s}
+.hero-media-action .hero-video-open{display:inline-flex;align-items:center;min-height:43px;padding:0 17px;border:1px solid #ffffff83;border-radius:3px;background:#ffffff13;color:#fff;text-decoration:none;font:750 10px var(--sans);cursor:pointer;backdrop-filter:blur(10px);transition:background .2s,color .2s,border-color .2s}
 .hero-media-action .hero-video-open:hover{background:var(--gold2);border-color:var(--gold2);color:var(--g950)}
 .hero-bottom{z-index:5}
 .hero-caption{max-width:300px}
