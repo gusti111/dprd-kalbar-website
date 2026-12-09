@@ -31,6 +31,9 @@ Lalu buka `http://localhost:8000`.
 
 ## Interaksi UI/UX
 
+- Lambang daerah AKCAYA pada identitas header, footer, dan sorotan beranda (aset masukan pengguna; gunakan secara resmi hanya setelah otorisasi).
+- Galeri tiga foto arsip dengan tanggal/konteks dan tautan langsung ke penerbit; foto tidak dipasangkan ke berita 2026 yang tidak memiliki foto terverifikasi.
+- Scroll reveal berulang ketika elemen kembali masuk viewport, plus indikator progres halaman yang ringan.
 - Hero carousel otomatis setiap 7,2 detik
 - Kontrol next/previous, pagination, pause/resume, dan swipe pada layar sentuh
 - Autoplay dijeda saat pointer hover pada perangkat yang mendukung hover, fokus keyboard berada pada konten hero di luar kontrol slider, tab browser tersembunyi, atau reduced-motion aktif. Kontrol slider tetap dapat digunakan untuk menghentikan dan melanjutkan autoplay.
@@ -73,6 +76,16 @@ Foto gedung DPRD Kalimantan Barat:
 - Lisensi: https://creativecommons.org/licenses/by-sa/4.0/
 
 Foto digunakan dari sumber Commons; atribusi dan tautan lisensi disertakan pada tampilan. Pastikan persyaratan lisensi tetap dipenuhi jika aset dipindahkan atau diolah untuk distribusi lain.
+
+### Foto arsip galeri
+
+- Penyampaian laporan kegiatan reses: [Sekretariat DPRD Kalbar](https://dprd.kalbarprov.go.id/berita/paripurna-penyampaian-laporan-kegiatan-reses/) (publikasi 2 Mei 2025).
+- Pidato perdana Gubernur Kalimantan Barat periode 2025–2030: [Sekretariat DPRD Kalbar](https://dprd.kalbarprov.go.id/berita/pidato-perdana-gubernur-kalimantan-barat-periode-2025-2030/) (arsip 2025).
+- Pelantikan anggota DPRD periode 2024–2029: [Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/berita/65-anggota-dprd-kalbar-periode-2024-2029-resmi-dilantik/) (30 September 2024).
+
+Foto arsip di atas ditautkan ke publikasi penerbit untuk menjaga konteks. Pada halaman yang diperiksa tidak ditemukan lisensi penggunaan ulang terbuka; pencantuman sumber bukan pengganti izin. Konfirmasi hak pakai kepada penerbit sebelum situs dipublikasikan sebagai produk resmi atau aset digunakan ulang di luar prototipe.
+
+Lambang daerah AKCAYA pada assets/images/lambang-akcaya.webp berasal dari file yang diberikan pengguna. Pastikan kewenangan dan persetujuan penggunaan lambang telah dikonfirmasi sebelum prototipe dipakai sebagai kanal resmi.
 
 ## Guardrail publikasi
 
