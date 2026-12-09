@@ -113,3 +113,9 @@
  .hero-media video{display:none!important}
  .hero-progress span.running{animation:none!important}
 }
+
+.hero-media-poster-credit{min-height:42px;display:inline-flex;align-items:center;color:var(--gold2);font-size:9px;font-weight:750;text-decoration:underline;text-underline-offset:4px;transition:color .2s}
+.hero-media-poster-credit:hover{color:#fff}
+.hero-media-poster-credit[hidden]{display:none}
+@media(max-width:680px){.hero-media-poster-credit{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.hero-media-poster-credit{transition:none}}
