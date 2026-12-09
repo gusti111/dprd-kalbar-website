@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const pages = [
-  { path: '/', slug: 'beranda', title: /DPRD Kalbar/ },
+  { path: '/', slug: 'beranda', title: /DPRD Kalimantan Barat/ },
   { path: '/profil.html', slug: 'profil', title: /Profil DPRD Kalbar/ },
   { path: '/pimpinan.html', slug: 'pimpinan', title: /Pimpinan DPRD Kalbar/ },
   { path: '/berita.html', slug: 'berita', title: /Berita DPRD Kalbar/ },
