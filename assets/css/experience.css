@@ -48,3 +48,10 @@
 .intro-copy.reveal,.photo-story-card:nth-child(even).reveal,.hero-video-panel.reveal{transform:translateX(34px)}
 .intro-image-wrap.reveal.is-visible,.intro-copy.reveal.is-visible,.photo-story-card.reveal.is-visible,.section-heading.reveal.is-visible,.hero-video-panel.reveal.is-visible{transform:translateX(0)}
 @media(prefers-reduced-motion:reduce){.brand-mark img{animation:none}.intro-image-wrap.reveal,.intro-copy.reveal,.photo-story-card.reveal,.section-heading.reveal,.hero-video-panel.reveal{transform:none}}
+
+/* Background video fills the whole hero canvas and remains beneath all controls. */
+.hero-video-background{position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none;background:#0b1d14}
+.hero-video-background iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.hero-video-background:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,11,.22),transparent 70%);pointer-events:none}
+.hero-video-open{position:relative;z-index:6}
+@media(max-width:680px){.hero-video-background iframe{min-width:177.78vh;min-height:100vh}}
