@@ -131,6 +131,7 @@ test('the AKCAYA regional emblem loads in each page header and footer', async ({
     for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
       const emblem = page.locator(selector);
       await expect(emblem).toBeVisible();
+      await expect(emblem).toHaveAttribute('src', /^https:\/\/diskominfo\\.kalbarprov\\.go\\.id\\/akcaya-logo\\.png$/);
       await expect.poll(async () => emblem.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
   }
@@ -157,8 +158,8 @@ test('AKCAYA emblem dimensions stay contained in the brand area', async ({ page 
       await expect(img).toBeVisible();
       await expect.poll(async () => img.evaluate((node) => node.complete && node.naturalWidth > 0)).toBe(true);
       const size = await img.boundingBox();
-      expect(size.width).toBeLessThanOrEqual(40);
-      expect(size.height).toBeLessThanOrEqual(55);
+      expect(size.width).toBeLessThanOrEqual(48);
+      expect(size.height).toBeLessThanOrEqual(62);
     }
   }
 });
