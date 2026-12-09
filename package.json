@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Independent static website concept for public information about the West Kalimantan Provincial DPRD.",
   "scripts": {
-    "check:static": "node --check assets/js/site.js && node --check assets/js/experience.js && node scripts/verify-site.mjs",
+    "check:static": "node --check assets/js/site.js && node --check assets/js/experience.js && node --check assets/js/portal.js && node scripts/verify-site.mjs",
     "test:e2e": "playwright test",
     "test": "npm run check:static && npm run test:e2e"
   },
