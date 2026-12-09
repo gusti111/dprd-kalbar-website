@@ -215,6 +215,7 @@ test('homepage photo gallery has working controls and in-page lightbox', async (
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const gallery = page.locator('.photo-gallery-grid');
+  await expect(gallery.locator('.photo-story-card')).toHaveCount(5);
   await expect(page.locator('.gallery-controls')).toBeVisible();
   await page.locator('[data-gallery-next]').click();
   await expect.poll(() => gallery.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
