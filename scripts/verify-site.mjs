@@ -12,7 +12,7 @@ const pages = [
 const requiredAssets = [
   'assets/css/site.css',
   'assets/js/site.js',
-  'favicon.svg',
+  'assets/images/lambang-akcaya.webp',
 ];
 const errors = [];
 const pass = (message) => console.log(`✓ ${message}`);
@@ -32,7 +32,7 @@ for (const page of pages) {
 
   const html = fs.readFileSync(file, 'utf8');
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
-  const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
+  const duplicateIds = ids.filter((value, index) => ids.indexOf(value) !== index);
 
   if (!/^<!doctype html>/i.test(html.trim())) fail(`${page}: doctype HTML tidak ada`);
   if (!/<html\b[^>]*\blang=["']id["']/i.test(html)) fail(`${page}: atribut lang=id tidak ada`);
@@ -53,15 +53,21 @@ for (const page of pages) {
     }
   }
 
-  const references = [
-    ...[...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map((match) => match[1]),
-  ];
+  const frames = html.match(/<iframe\b[^>]*>/gi) ?? [];
+  for (const frame of frames) {
+    if (!/\btitle=["'][^"']+["']/i.test(frame)) fail(`${page}: iframe tanpa judul aksesibel`);
+    if (/youtube\.com\/embed/i.test(frame) && !/youtube-nocookie\.com\/embed/i.test(frame)) {
+      fail(`${page}: video YouTube sebaiknya menggunakan domain embed privasi`);
+    }
+  }
+
+  const references = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map((match) => match[1]);
   for (const reference of references) {
     if (!reference || /^(?:https?:|mailto:|tel:|data:|javascript:|blob:)/i.test(reference)) continue;
     const [rawPath, rawHash] = reference.split('#');
     if (!rawPath) {
-      const id = rawHash ? decodeURIComponent(rawHash) : '';
-      if (id && !ids.includes(id)) fail(`${page}: target fragment #${id} tidak ditemukan`);
+      const targetId = rawHash ? decodeURIComponent(rawHash) : '';
+      if (targetId && !ids.includes(targetId)) fail(`${page}: target fragment #${targetId} tidak ditemukan`);
       continue;
     }
     const cleanPath = decodeURIComponent(rawPath.split('?')[0]);
@@ -84,19 +90,18 @@ if (fs.existsSync(cssFile)) {
   const closes = (css.match(/}/g) ?? []).length;
   if (opens !== closes) fail(`CSS: kurung kurawal tidak seimbang (${opens} pembuka, ${closes} penutup)`);
   else pass('Kurung kurawal CSS seimbang');
-
   if (!/prefers-reduced-motion\s*:\s*reduce/.test(css)) fail('CSS: dukungan prefers-reduced-motion tidak ditemukan');
   else pass('Dukungan prefers-reduced-motion tersedia');
 }
 
 const js = fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf8');
-if (!js.includes('const index=[')) fail('Data pencarian lokal tidak ditemukan');
+if (!js.includes('const index=[')) fail('Indeks pencarian lokal tidak ditemukan');
 else pass('Indeks pencarian lokal tersedia');
 
 if (errors.length) {
-  console.error('\nPemeriksaan gagal:');
+  console.error('\nPemeriksaan struktur menemukan masalah:');
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log('\nSemua pemeriksaan statis lulus.');
+  console.log('\nSemua pemeriksaan struktur lulus.');
 }

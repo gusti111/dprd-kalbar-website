@@ -1,29 +1,55 @@
-# Content Source Ledger
+# Daftar Sumber Konten
 
-Checked for initial prototype on 8 December 2026.
+Diperiksa pada 9 Desember 2026. Tanggal publikasi dan tanggal peristiwa dibedakan bila keduanya tersedia.
 
-| Content | Claim | Source | Date / caveat |
+## Dasar hukum dan informasi kelembagaan
+
+| Materi | Klaim/konteks | Sumber | Catatan |
 |---|---|---|---|
-| DPRD functions | Formation of Perda, budget, oversight | [UU No. 23/2014, Pasal 96 — BPK](https://peraturan.bpk.go.id/Details/38685/uu-no-23-tahun-2014) | Legal reference |
-| Leadership | Four names and roles | [Secretariat DPRD publication](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/) | Published 26 Nov 2024; not proof of no later change |
-| PAD discussion | Publication listed 13 Nov; meeting held 9 Nov | [Secretariat DPRD article](https://dprd.kalbarprov.go.id/berita/bahas-optimalisasi-pad-dprd-kalbar-gelar-pertemuan-bersama-wagub-kalbar/) | Publication date and event date are separate |
-| Kalbar Revolusi | Publication listed 9 Nov; student action held 5 Nov | [Secretariat DPRD article](https://dprd.kalbarprov.go.id/berita/pimpinan-komisi-komisi-dprd-kalbar-terima-aksi-kalbar-revolusi/) | Publication date and event date are separate |
-| KPK coordination | Publication listed 7 Nov; coordination meeting held 5 Nov | [Secretariat DPRD article](https://dprd.kalbarprov.go.id/berita/rapat-koordinasi-antara-kpk-ri-bersamaan-dprd-kalbar-dan-perangkat-daerah-prov-kalbar/) | Publication date and event date are separate |
-| IKADIN attendance | Deputy Chairperson Prabasa attended the 41st IKADIN anniversary | [Secretariat DPRD article](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-kalbar-hadiri-hut-ke-41-kadin/) | Homepage/article headline says KADIN; article body says IKADIN. Activity held 10 Nov 2026; homepage lists publication 14 Nov 2026. Display headline is a descriptive summary of article body. |
-| Regional emblem colours | Green, white, gold/yellow, red, black | [Perda Kalbar 4/1964 — JDIH](https://jdih.kalbarprov.go.id/peraturan/detail-peraturan/86) | Visual interpretation only |
+| Fungsi DPRD | Pembentukan Perda, anggaran, dan pengawasan | [UU No. 23/2014, Pasal 96 — BPK](https://peraturan.bpk.go.id/Details/38685/uu-no-23-tahun-2014) | Rujukan hukum |
+| Susunan pimpinan | Empat unsur pimpinan masa jabatan 2024–2029 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/) | Terbit 26 Nov 2024; bukan bukti bahwa tidak ada perubahan setelahnya |
+| Lambang daerah | Dasar hukum lambang daerah Kalimantan Barat | [Perda No. 4/1964 — JDIH Kalbar](https://jdih.kalbarprov.go.id/peraturan/detail-peraturan/86) | Penggunaan lambang sebagai identitas institusi perlu otorisasi |
 
-| Galeri: laporan kegiatan reses | Foto arsip sidang paripurna penyampaian laporan kegiatan reses | [Sekretariat DPRD Kalbar](https://dprd.kalbarprov.go.id/berita/paripurna-penyampaian-laporan-kegiatan-reses/) | Publikasi 2 Mei 2025; foto bukan dokumentasi berita November 2026 |
-| Galeri: pidato perdana gubernur | Foto arsip publikasi pidato perdana gubernur periode 2025–2030 | [Sekretariat DPRD Kalbar](https://dprd.kalbarprov.go.id/berita/pidato-perdana-gubernur-kalimantan-barat-periode-2025-2030/) | Arsip 2025; tanggal kegiatan tidak dinyatakan pada kartu galeri |
-| Galeri: pelantikan anggota DPRD | Foto suasana sidang pelantikan anggota DPRD periode 2024–2029 | [Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/berita/65-anggota-dprd-kalbar-periode-2024-2029-resmi-dilantik/) | 30 Sep 2024; arsip dokumentasi |
-| Lambang daerah | File lambang AKCAYA yang diberikan pengguna untuk prototipe | File unggahan pengguna | Penggunaan sebagai identitas resmi tetap memerlukan otorisasi dari pemilik/pihak berwenang |
+## Publikasi terbaru yang tersedia pada sumber saat diperiksa
 
-## Editorial caveat
-- The 14 Nov 2026 IKADIN article has a discrepancy: the official homepage/article headline says KADIN, while the article body describes the 41st IKADIN anniversary. The prototype uses a descriptive title based on the article body and discloses this difference rather than reproducing the inconsistent headline.
+| Materi | Tanggal publikasi/kegiatan | Sumber |
+|---|---|---|
+| HUT ke-41 IKADIN | Tercantum 14 Nov 2026; kegiatan 10 Nov 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-kalbar-hadiri-hut-ke-41-kadin/) |
+| Optimalisasi PAD bersama Wakil Gubernur | Terbit 13 Nov; pertemuan 9 Nov 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/bahas-optimalisasi-pad-dprd-kalbar-gelar-pertemuan-bersama-wagub-kalbar/) |
+| Audiensi APDESI Merah Putih | Terbit 9 Nov; audiensi 6 Nov 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/ketua-dprd-kalbar-terima-audiensi-dprd-apdesi-merah-putih-kalbar/) |
+| Aksi Kalbar Revolusi | Terbit 9 Nov; aksi 5 Nov 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pimpinan-komisi-komisi-dprd-kalbar-terima-aksi-kalbar-revolusi/) |
+| Koordinasi dengan KPK RI | Terbit 7 Nov; rapat 5 Nov 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/rapat-koordinasi-antara-kpk-ri-bersamaan-dprd-kalbar-dan-perangkat-daerah-prov-kalbar/) |
+| Kunjungan Prolegma MPM POLNEP | Terbit 6 Nov; kunjungan 4 Nov 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/kunjungan-prolegma-mpm/) |
+| Perubahan Perda Pajak dan Retribusi | Rapat paripurna 28 Okt 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/perubahan-perda-no-1-tahun-2024-tentang-pajak-daerah-dan-retribusi-daerah-resmi-ditetapkan/) |
+| Jawaban Gubernur atas PU fraksi tentang APBD 2027 | 28 Okt 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/jawaban-gubernur-atas-pu-fraksi-fraksi-dprd-kalbar-terhapad-penjelasan-apbd-2027/) |
+| Peringatan 98 Tahun Sumpah Pemuda | Kegiatan 28 Okt 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/ketua-dprd-hadiri-peringatan-98-tahun-sumpah-pemuda/) |
+| Penyampaian aspirasi mahasiswa | Kegiatan 23 Okt 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/aksi-penyampaian-aspirasi-di-gedung-dprd-kalbar-mahasiswa-soroti-karhutla-hingga-penegakan-hukum/) |
 
-## Hak penggunaan foto galeri
-Foto galeri dari Sekretariat DPRD dan Diskominfo Kalbar ditautkan ke halaman penerbit sebagai sumber konteks. Halaman sumber yang diperiksa tidak mencantumkan lisensi penggunaan ulang terbuka. Atribusi tidak otomatis memberikan hak untuk menggunakan ulang foto; konfirmasi izin kepada penerbit sebelum penggunaan produksi.
+## Arsip 2025–2024
 
-## Excluded
-- No invented agenda, metrics, member counts, or statistics.
-- No current leadership status asserted from an older publication.
-- No member/commission/faction list without a checked source.
+| Materi | Tanggal | Sumber |
+|---|---|---|
+| Pidato perdana Gubernur periode 2025–2030 | Publikasi 12 Mar 2025; kegiatan 3 Mar 2025 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pidato-perdana-gubernur-kalimantan-barat-periode-2025-2030/) |
+| Laporan kegiatan reses | Publikasi 2 Mei 2025; reses 22 Feb–1 Mar 2025 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/paripurna-penyampaian-laporan-kegiatan-reses/) |
+| Pembentukan pimpinan 2024–2029 | Publikasi 26 Nov 2024; sumpah/janji 25 Nov 2024 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/) |
+| Pelantikan 65 anggota DPRD | 30 Sep 2024; publikasi Diskominfo 30 Sep 2024 | [Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/berita/65-anggota-dprd-kalbar-periode-2024-2029-resmi-dilantik/) |
+
+## Foto dan video yang ditampilkan
+
+| Media | Sumber/tanggal | Cara penggunaan |
+|---|---|---|
+| Gedung DPRD Kalbar | [Wikimedia Commons — SingkawangTELADAN](https://commons.wikimedia.org/wiki/File:Gedung_DPRD_Kalimantan_Barat.jpg) | CC BY-SA 4.0; kredit dan tautan lisensi dipertahankan |
+| Pertemuan Komisi III dan Bea Cukai | [Pontianak Post](https://pontianakpost.jawapos.com/metropolis/2601290051/komisi-iii-dprd-kalbar-dan-bea-cukai-rakor-bersama-soroti-transparansi-penerimaan-negara-ke-daerah), 29 Jan 2026 | Gambar ditautkan ke halaman artikel; izin penggunaan ulang harus dikonfirmasi |
+| Paripurna laporan reses | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/paripurna-penyampaian-laporan-kegiatan-reses/), 2 Mei 2025 | Foto arsip; izin penggunaan ulang harus dikonfirmasi |
+| Pelantikan anggota DPRD | [Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/berita/65-anggota-dprd-kalbar-periode-2024-2029-resmi-dilantik/), 30 Sep 2024 | Foto arsip; izin penggunaan ulang harus dikonfirmasi |
+| Rapat paripurna/pelantikan | [Kanwil Kementerian Hukum Kalbar](https://kalbar.kemenkum.go.id/berita-utama/hadiri-rapat-paripurna-dprd-provinsi-kalbar-kakanwil-perkokoh-sinergi-pelayanan-hukum-bagi-masyarakat), 30 Sep 2024 | Foto arsip; izin penggunaan ulang harus dikonfirmasi |
+| Video penetapan Raperda | [Adpim Prov Kalbar di YouTube](https://www.youtube.com/watch?v=y1F5LUtmVvc), 9 Des 2025 | Embed privasi YouTube; tautan asli dipertahankan |
+| Video pelantikan anggota DPRD 2024–2029 | [Pemprov Kalbar di YouTube](https://www.youtube.com/watch?v=emCwgJdRoho), 30 Sep 2024 | Embed privasi YouTube; tautan asli dipertahankan |
+
+## Catatan editorial dan hak pakai
+
+- Pada publikasi HUT ke-41, judul halaman sumber menyebut KADIN, tetapi isi artikel menjelaskan HUT IKADIN. Teks website mengikuti isi artikel dan menambahkan catatan perbedaan judul.
+- Susunan pimpinan diambil dari publikasi 26 November 2024. Jangan menganggapnya sebagai konfirmasi susunan aktif tanpa memeriksa keputusan terbaru.
+- Halaman sumber foto media/instansi yang diperiksa tidak menyebut lisensi reuse terbuka. Atribusi tidak otomatis memberi hak penggunaan ulang; konfirmasi izin kepada penerbit/pemilik sebelum pemakaian sebagai kanal institusi.
+- Lambang AKCAYA pada `assets/images/lambang-akcaya.webp` berasal dari gambar yang diberikan pengguna dalam percakapan. Penggunaan sebagai identitas resmi tetap memerlukan persetujuan pihak berwenang.
+- Tidak ada agenda, statistik, jumlah anggota baru, atau informasi aktif yang dibuat tanpa sumber.
