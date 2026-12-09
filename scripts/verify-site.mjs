@@ -8,6 +8,8 @@ const pages = [
   'pimpinan.html',
   'berita.html',
   'informasi-publik.html',
+  'agenda.html',
+  'legislasi.html',
   'baca-berita.html',
 ];
 const requiredAssets = [
@@ -15,6 +17,8 @@ const requiredAssets = [
   'assets/js/site.js',
   'assets/css/experience.css',
   'assets/js/experience.js',
+  'assets/js/portal.js',
+  'assets/css/portal.css',
 ];
 const errors = [];
 const pass = (message) => console.log(`✓ ${message}`);
@@ -97,6 +101,10 @@ for (const cssPath of cssFiles) {
   if (!/prefers-reduced-motion\s*:\s*reduce/.test(css)) fail('CSS: dukungan prefers-reduced-motion tidak ditemukan');
   else pass('Dukungan prefers-reduced-motion tersedia');
 }
+
+const portalJs = fs.readFileSync(path.join(root, 'assets/js/portal.js'), 'utf8');
+if (!portalJs.includes('data-portal-card')) fail('Filter direktori portal tidak ditemukan');
+else pass('Filter direktori agenda dan legislasi tersedia');
 
 const js = fs.readFileSync(path.join(root, 'assets/js/site.js'), 'utf8');
 if (!js.includes('const index=[')) fail('Indeks pencarian lokal tidak ditemukan');

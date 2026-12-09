@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const search=document.querySelector('[data-portal-search]');
+const category=document.querySelector('[data-portal-category]');
+const cards=[...document.querySelectorAll('[data-portal-card]')];
+const count=document.querySelector('[data-portal-count]');
+const empty=document.querySelector('[data-portal-empty]');
+if(!cards.length)return;
+const apply=()=>{const query=(search?.value||'').trim().toLocaleLowerCase('id');const type=category?.value||'all';let visible=0;cards.forEach(card=>{const text=(card.textContent+' '+(card.dataset.keywords||'')).toLocaleLowerCase('id');const show=(!query||text.includes(query))&&(type==='all'||card.dataset.category===type);card.hidden=!show;if(show)visible++});if(count)count.textContent=visible+' dari '+cards.length+' entri ditampilkan';if(empty)empty.hidden=visible!==0};
+search?.addEventListener('input',apply);category?.addEventListener('change',apply);apply();
+})();

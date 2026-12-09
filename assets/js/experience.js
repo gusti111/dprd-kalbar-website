@@ -4,8 +4,20 @@ const dialog=document.createElement('dialog');dialog.className='media-dialog';di
 const closeDialog=()=>{dialog.close();dialog.innerHTML=''};
 const openDialog=(content,caption='')=>{dialog.innerHTML='<div class="media-dialog-inner"><button class="media-dialog-close" type="button" aria-label="Tutup">×</button>'+content+(caption?'<p class="media-dialog-caption"></p>':'')+'</div>';if(caption)$('.media-dialog-caption',dialog).textContent=caption;dialog.showModal();$('.media-dialog-close',dialog).addEventListener('click',closeDialog);dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()},{once:true})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open)closeDialog()});
-const heroVideo=$('.hero-video-panel');
-if(heroVideo){const id=heroVideo.dataset.videoId;const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1';frame.title='Video sorotan DPRD Kalimantan Barat';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.tabIndex=-1;heroVideo.prepend(frame);$('.hero-video-open',heroVideo)?.addEventListener('click',()=>openDialog('<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Video sorotan DPRD Kalimantan Barat" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>','Video dari kanal resmi pemerintah. Pemutaran dilakukan di halaman ini.'))}
+const heroVideo=$('.hero-video-background');
+if(heroVideo){
+ const id=heroVideo.dataset.videoId;
+ if(!reduced){
+  const frame=document.createElement('iframe');
+  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1';
+  frame.title='Video dokumentasi sebagai latar sorotan DPRD Kalimantan Barat';
+  frame.allow='autoplay; encrypted-media; picture-in-picture';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.tabIndex=-1;
+  heroVideo.append(frame);
+ }
+ $('.hero-video-open')?.addEventListener('click',()=>openDialog('<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Video sorotan DPRD Kalimantan Barat" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>','Video dokumentasi dari kanal Adpim Prov Kalbar. Pemutaran bersuara dilakukan setelah tombol dipilih.'));
+}
 const gallery=$('.photo-gallery-grid');
 if(gallery){const cards=[...gallery.children];const controls=document.createElement('div');controls.className='gallery-controls';controls.innerHTML='<button type="button" data-gallery-prev aria-label="Foto sebelumnya">←</button><button type="button" data-gallery-next aria-label="Foto berikutnya">→</button>';gallery.before(controls);const step=()=>Math.max(260,Math.round(gallery.clientWidth*.82));const move=dir=>gallery.scrollBy({left:dir*step(),behavior:reduced?'auto':'smooth'});$('[data-gallery-prev]',controls).addEventListener('click',()=>move(-1));$('[data-gallery-next]',controls).addEventListener('click',()=>move(1));let timer=null,paused=false;const start=()=>{clearInterval(timer);if(reduced||paused||document.hidden)return;timer=setInterval(()=>{const end=gallery.scrollWidth-gallery.clientWidth;if(gallery.scrollLeft>=end-12)gallery.scrollTo({left:0,behavior:'smooth'});else move(1)},5200)};gallery.addEventListener('mouseenter',()=>{paused=true;clearInterval(timer)});gallery.addEventListener('mouseleave',()=>{paused=false;start()});gallery.addEventListener('focusin',()=>clearInterval(timer));gallery.addEventListener('focusout',start);document.addEventListener('visibilitychange',start);start();cards.forEach(card=>{const link=$('.photo-story-image',card),img=$('img',card);if(link&&img){link.addEventListener('click',e=>{e.preventDefault();openDialog('<img src="'+img.currentSrc+'" alt="">',img.alt+' · '+(card.querySelector('.photo-story-date')?.textContent||''))})}})}
 document.addEventListener('click',e=>{const a=e.target.closest('.news-archive-card a,.archive-highlight a');if(!a)return;const href=a.href;if(!href.includes('dprd.kalbarprov.go.id/berita/'))return;e.preventDefault();const slug=href.split('/').filter(Boolean).pop();location.href='baca-berita.html?id='+encodeURIComponent(slug)});

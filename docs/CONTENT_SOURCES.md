@@ -54,3 +54,43 @@ Diperiksa pada 9 Desember 2026. Tanggal publikasi dan tanggal peristiwa dibedaka
 - Halaman sumber foto media/instansi yang diperiksa tidak menyebut lisensi reuse terbuka. Atribusi tidak otomatis memberi hak penggunaan ulang; konfirmasi izin kepada penerbit/pemilik sebelum pemakaian sebagai kanal institusi.
 - Lambang AKCAYA yang ditampilkan memakai aset PNG dari [galeri resmi Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/galeri/2023-08-18-10-27-46/) (`https://diskominfo.kalbarprov.go.id/akcaya-logo.png`). Penggunaan sebagai identitas resmi DPRD tetap memerlukan persetujuan pihak berwenang.
 - Tidak ada agenda, statistik, jumlah anggota baru, atau informasi aktif yang dibuat tanpa sumber.
+
+
+## Pengembangan portal agenda dan legislasi — 9 Desember 2026
+
+### Arsip agenda
+
+Semua entri di halaman `agenda.html` merupakan arsip kegiatan, bukan jadwal mendatang:
+
+| Kegiatan | Tanggal kegiatan | Sumber |
+|---|---|---|
+| Audiensi DPD APDESI Merah Putih Kalbar | 6 November 2026; publikasi 9 November | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/ketua-dprd-kalbar-terima-audiensi-dprd-apdesi-merah-putih-kalbar/) |
+| Rapat koordinasi bersama KPK RI | 5 November 2026; publikasi 7 November | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/rapat-koordinasi-antara-kpk-ri-bersamaan-dprd-kalbar-dan-perangkat-daerah-prov-kalbar/) |
+| Kunjungan Prolegma MPM POLNEP | 4 November 2026; publikasi 6 November | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/kunjungan-prolegma-mpm/) |
+| Penetapan perubahan Perda Pajak dan Retribusi | 28 Oktober 2026; publikasi 3 November | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/perubahan-perda-no-1-tahun-2024-tentang-pajak-daerah-dan-retribusi-daerah-resmi-ditetapkan/) |
+| Jawaban Gubernur atas pandangan umum fraksi mengenai APBD 2027 | 28 Oktober 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/jawaban-gubernur-atas-pu-fraksi-fraksi-dprd-kalbar-terhapad-penjelasan-apbd-2027/) |
+| Peringatan 98 Tahun Sumpah Pemuda | 28 Oktober 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/ketua-dprd-hadiri-peringatan-98-tahun-sumpah-pemuda/) |
+| Penyampaian aspirasi di Gedung DPRD | 23 Oktober 2026 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/aksi-penyampaian-aspirasi-di-gedung-dprd-kalbar-mahasiswa-soroti-karhutla-hingga-penegakan-hukum/) |
+
+### Direktori legislasi
+
+- [Keputusan DPRD Nomor 11 Tahun 2025 tentang Propemperda Tahun 2026 (PDF)](https://dprd.kalbarprov.go.id/files/jdih/keputusan-dprd-no-11-th-2025-ttg-propemperda-2026.pdf), ditetapkan 29 September 2025.
+- [Perda Kalbar Nomor 1 Tahun 2024 tentang Pajak Daerah dan Retribusi Daerah](https://jdih.kalbarprov.go.id/peraturan/detail-peraturan/1106). Rekaman JDIH menampilkan status Berlaku; publikasi DPRD memberitakan penetapan perubahan pada 28 Oktober 2026. Periksa rekaman dan riwayat JDIH sebelum mengutip status hukum terakhir.
+- [Perda Kalbar Nomor 4 Tahun 1964 tentang Lambang Daerah](https://jdih.kalbarprov.go.id/peraturan/detail-peraturan/86).
+- [JDIH DPRD](https://dprd.kalbarprov.go.id/jdih-dprd) dan [JDIH Kalbar](https://jdih.kalbarprov.go.id/cari/).
+
+### Potret pimpinan
+
+- Aloysius — [Inside Pontianak, 4 November 2024](https://insidepontianak.com/politik/33724/pdip-tunjuk-aloysius-jadi-ketua-dprd-kalbar); image: `https://nos.wjv-1.neo.id/inside-pontianak/images/69GpIwEC91lHs3DXfQJQ.jpg`.
+- Hj. Hadijah Fitriah — [foto calon pada repositori KPU](https://infopemilu.kpu.go.id/dct/berkas-silon/calon/69478/pas_foto/1687934982_6be526f1-0175-4e06-bd76-0b3bf42d3b1b.jpeg), bukan potret institusional terkini.
+- Prabasa Anantatur — [Pontianak Post, 9 Februari 2026](https://pontianakpost.jawapos.com/); image: `https://cdn-jjmn.jawapos.com/images/4/2026/02/09/WhatsApp-Image-2026-02-09-at-133759-3580283025.jpeg`.
+- Nofal Nofiendra — [Inside Pontianak, 8 September 2026](https://insidepontianak.com/pontianak/44001/optimalkan-penanganan-karhutla-dewan-nofal-nilai-peralatan-pemadam-harus-diperkuat-pemerintah); image: `https://insidepontianak.com/beta/public/images/gSHqBFWLfPpdcjb0QYsI.jpeg`.
+
+Potret di atas berasal dari sumber berbeda, bukan satu set foto resmi seragam. Atribusi ditampilkan pada kartu. Hak penggunaan ulang foto perlu dikonfirmasi kepada pemilik/penerbit. Komposisi pimpinan awal merujuk pada Keputusan Mendagri Nomor 100.2.1.4-4794 Tahun 2024; publikasi DPRD pada Oktober–November 2026 menyebut Aloysius sebagai Ketua dan Prabasa serta Nofal sebagai Wakil Ketua. Publikasi terbaru yang diperiksa tidak menyebut seluruh unsur pimpinan sekaligus, sehingga data Hadijah tetap dirujuk pada keputusan 2024 dan perlu pemeriksaan ulang.
+
+### Media sosial
+
+- Instagram `@dprd.kalbar` — [akun Instagram](https://www.instagram.com/dprd.kalbar/), disebut sebagai sumber foto dalam pemberitaan lokal. Akun ditampilkan sebagai rujukan sosial, tidak diklaim telah mendapat verifikasi platform.
+- LinkedIn [DPRD Provinsi Kalimantan Barat](https://id.linkedin.com/company/dprd-provinsi-kalimantan-barat).
+
+Belum ditambahkan tautan Facebook, YouTube, X, atau TikTok khusus DPRD karena belum ditemukan rujukan yang cukup jelas untuk memastikan akun tersebut milik DPRD, bukan Pemprov atau Diskominfo.
