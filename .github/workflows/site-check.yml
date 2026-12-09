@@ -4,18 +4,15 @@ on:
   push:
     branches:
       - root
-      - main
-      - 'feat/**'
   pull_request:
     branches:
       - root
-      - main
 
 permissions:
   contents: read
 
 concurrency:
-  group: site-checks-${{ github.ref }}
+  group: site-checks-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -39,4 +36,3 @@ jobs:
 
       - name: Run static and browser tests
         run: npm test
-
