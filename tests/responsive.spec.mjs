@@ -87,7 +87,7 @@ test('capture full-page desktop and mobile evidence for all pages', async ({ pag
         await Promise.all(images.map((image) => image.complete ? Promise.resolve() : new Promise((resolve) => {
           image.addEventListener('load', resolve, { once: true });
           image.addEventListener('error', resolve, { once: true });
-          setTimeout(resolve, 2500);
+          setTimeout(resolve, 900);
         })));
       });
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
