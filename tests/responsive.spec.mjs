@@ -226,7 +226,7 @@ test('homepage hybrid hero synchronizes HTML5 video poster and documentation sli
   await page.locator('#hero-next').click();
   await expect(hero.locator('.hero-media[data-hero-media="1"]')).toHaveClass(/is-active/);
   await expect(hero.locator('.hero-media[data-hero-media="0"]')).toHaveAttribute('aria-hidden', 'true');
-  await expect(video).toBePaused();
+  await expect.poll(() => video.evaluate((node) => node.paused)).toBe(true);
   await expect(page.locator('#hero-media-source')).toHaveAttribute('href', /dprd\.kalbarprov\.go\.id\/berita\/pidato-perdana/);
 
   await page.locator('#hero-next').click();
