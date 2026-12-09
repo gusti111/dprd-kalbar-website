@@ -214,7 +214,7 @@ test('homepage hybrid hero synchronizes HTML5 video poster and documentation sli
   await expect(video).toHaveAttribute('loop', '');
   await expect(video).toHaveAttribute('playsinline', '');
   await expect(video).toHaveAttribute('preload', 'none');
-  await expect(video).toHaveAttribute('data-src', 'assets/videos/hero-kalbar.mp4');
+  await expect(video).toHaveAttribute('data-local-video', 'assets/videos/hero-kalbar.mp4');
   await expect(video).toHaveAttribute('poster', /Gedung_DPRD_Kalimantan_Barat/);
   await expect(video).not.toHaveAttribute('src', /.+/);\n  await expect(page.locator('#hero-media-poster-credit')).toBeVisible();\n  await expect(page.locator('#hero-media-poster-credit')).toHaveAttribute('href', /commons.wikimedia.org\\/wiki\\/File/);
 
