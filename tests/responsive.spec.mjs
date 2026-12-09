@@ -5,6 +5,7 @@ const pages = [
   { path: '/profil.html', slug: 'profil', title: /Profil DPRD Kalbar/ },
   { path: '/pimpinan.html', slug: 'pimpinan', title: /Pimpinan DPRD Kalbar/ },
   { path: '/berita.html', slug: 'berita', title: /Berita DPRD Kalbar/ },
+  { path: '/baca-berita.html?id=pimpinan-dprd-kalbar-hadiri-hut-ke-41-kadin', slug: 'baca-berita', title: /IKADIN.*DPRD Kalimantan Barat/ },
   { path: '/informasi-publik.html', slug: 'informasi-publik', title: /Informasi Publik DPRD Kalbar/ },
   { path: '/agenda.html', slug: 'agenda', title: /Agenda — DPRD Kalimantan Barat/ },
   { path: '/legislasi.html', slug: 'legislasi', title: /Legislasi — DPRD Kalimantan Barat/ },
