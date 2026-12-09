@@ -232,7 +232,7 @@ test('homepage hybrid hero synchronizes HTML5 video poster and documentation sli
   await page.locator('#hero-next').click();
   await expect(hero.locator('.hero-media[data-hero-media="2"]')).toHaveClass(/is-active/);
   await expect(page.locator('#hero-media-source')).toHaveAttribute('href', /paripurna-penyampaian-laporan-kegiatan-reses/);
-});;
+});
 
 test('homepage photo gallery has working controls and in-page lightbox', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
