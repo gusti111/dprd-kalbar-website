@@ -40,6 +40,7 @@ jobs:
       - name: Upload homepage desktop and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: hero-desktop-mobile-screenshots
           path: test-results/**/*px-beranda.png
