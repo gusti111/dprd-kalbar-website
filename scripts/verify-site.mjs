@@ -133,7 +133,9 @@ if (!/assets\/js\/experience\.js/.test(newsPage)) fail('berita.html: pembaca int
 else pass('Pembaca berita internal dimuat pada halaman berita');
 
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const heroMarkup = homepage.match(/<section class=[\"']hero[\"'][\\s\\S]*?<\\/section>/i)?.[0] ?? '';
+const heroStart = homepage.indexOf('<section class="hero"');
+const heroEnd = homepage.indexOf('</section>', heroStart);
+const heroMarkup = heroStart >= 0 && heroEnd >= 0 ? homepage.slice(heroStart, heroEnd + 10) : '';
 if (heroMarkup.includes('y1F5LUtmVvc')) fail('Hero beranda masih memuat video Adpim lama yang bukan montase portal Pemprov');
 else pass('Hero tidak lagi memuat video Adpim yang tidak sesuai');
 if (!homepage.includes('https://kalbarprov.go.id/?googtrans=/id/en')) fail('Tautan hero ke portal video Pemprov tidak ditemukan');
