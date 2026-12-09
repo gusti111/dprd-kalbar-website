@@ -17,6 +17,8 @@ Website ini dikelola secara independen dan **bukan situs resmi DPRD atau Sekreta
 - `profil.html` — kedudukan, fungsi, dan dasar hukum DPRD
 - `pimpinan.html` — susunan pimpinan dari publikasi 26 November 2024
 - `berita.html` — pilihan publikasi 2026 dan arsip 2025–2024
+- `agenda.html` — arsip kegiatan terpublikasi, dengan pencarian dan filter kategori
+- `legislasi.html` — direktori Perda, Propemperda, dan tautan JDIH
 - `informasi-publik.html` — direktori situs penerbit dan panduan memeriksa dokumen
 
 ## Arah desain dan pengalaman pengguna
@@ -25,6 +27,10 @@ Website ini dikelola secara independen dan **bukan situs resmi DPRD atau Sekreta
 - Palet hijau, putih gading, dan emas dengan tipografi editorial serta ruang antarbagian yang lebih seimbang.
 - Hero slider, kontrol sentuh, navigasi mobile, pencarian lokal, indikator progres halaman, tombol kembali ke atas, dan scroll reveal yang dapat muncul kembali.
 - Galeri dokumentasi dengan kredit, tanggal, dan tautan langsung ke sumber.
+- Halaman pimpinan dengan foto dan atribusi sumber pada setiap kartu.
+- Arsip agenda yang membedakan tanggal kegiatan dari tanggal terbit berita.
+- Direktori legislasi dengan akses ke dokumen Propemperda dan rekaman JDIH.
+- Footer dengan tautan Instagram dan LinkedIn DPRD Kalbar yang ditemukan dari rujukan publik.
 - Dua video arsip dari kanal pemerintah menggunakan embed privasi `youtube-nocookie`.
 - Layout menyesuaikan desktop, tablet, dan ponsel serta menghormati `prefers-reduced-motion`.
 
@@ -107,3 +113,12 @@ Pemeriksaan otomatis mencakup lima halaman utama pada 15 lebar viewport (320–2
 ## Hosting
 
 Website dapat di-host sebagai situs statis. Untuk GitHub Pages, arahkan Pages ke root repository dan branch yang disetujui. Domain, lambang resmi, dan klaim kelembagaan hanya digunakan setelah persetujuan pihak berwenang.
+
+
+## Direktori agenda, legislasi, dan media sosial
+
+Halaman agenda hanya memuat arsip kegiatan yang memiliki publikasi sumber. Jadwal yang akan datang harus diperiksa melalui [situs Sekretariat DPRD](https://dprd.kalbarprov.go.id/). Halaman legislasi adalah direktori ringkas; dokumen yang mengikat tetap harus dibaca dari JDIH atau dokumen PDF penerbit.
+
+Footer menautkan Instagram `@dprd.kalbar` dan halaman LinkedIn DPRD Provinsi Kalimantan Barat. Akun lain tidak ditambahkan tanpa sumber yang cukup jelas.
+
+Potret pada halaman pimpinan diambil dari publikasi media dan dokumentasi KPU dengan tautan atribusi. Atribusi tidak otomatis memberikan hak penggunaan ulang; konfirmasi izin kepada pemilik/penerbit sebelum prototipe digunakan secara kelembagaan.
