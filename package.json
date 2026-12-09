@@ -1,0 +1,15 @@
+{
+  "name": "dprd-kalbar-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent static website concept for public information about the West Kalimantan Provincial DPRD.",
+  "scripts": {
+    "check:static": "node --check assets/js/site.js && node scripts/verify-site.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run check:static && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

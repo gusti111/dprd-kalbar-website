@@ -9,10 +9,13 @@ Checked for initial prototype on 8 December 2026.
 | PAD discussion | Publication listed 13 Nov; meeting held 9 Nov | [Secretariat DPRD article](https://dprd.kalbarprov.go.id/berita/bahas-optimalisasi-pad-dprd-kalbar-gelar-pertemuan-bersama-wagub-kalbar/) | Publication date and event date are separate |
 | Kalbar Revolusi | Publication listed 9 Nov; student action held 5 Nov | [Secretariat DPRD article](https://dprd.kalbarprov.go.id/berita/pimpinan-komisi-komisi-dprd-kalbar-terima-aksi-kalbar-revolusi/) | Publication date and event date are separate |
 | KPK coordination | Publication listed 7 Nov; coordination meeting held 5 Nov | [Secretariat DPRD article](https://dprd.kalbarprov.go.id/berita/rapat-koordinasi-antara-kpk-ri-bersamaan-dprd-kalbar-dan-perangkat-daerah-prov-kalbar/) | Publication date and event date are separate |
+| IKADIN attendance | Deputy Chairperson Prabasa attended the 41st IKADIN anniversary | [Secretariat DPRD article](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-kalbar-hadiri-hut-ke-41-kadin/) | Homepage/article headline says KADIN; article body says IKADIN. Activity held 10 Nov 2026; homepage lists publication 14 Nov 2026. Display headline is a descriptive summary of article body. |
 | Regional emblem colours | Green, white, gold/yellow, red, black | [Perda Kalbar 4/1964 — JDIH](https://jdih.kalbarprov.go.id/peraturan/detail-peraturan/86) | Visual interpretation only |
 
+## Editorial caveat
+- The 14 Nov 2026 IKADIN article has a discrepancy: the official homepage/article headline says KADIN, while the article body describes the 41st IKADIN anniversary. The prototype uses a descriptive title based on the article body and discloses this difference rather than reproducing the inconsistent headline.
+
 ## Excluded
-- KADIN/IKADIN item dated 14 Nov 2026: the official homepage headline says KADIN, while the article body describes IKADIN. Excluded from the prototype until the publisher confirms the intended title.
 - No invented agenda, metrics, member counts, or statistics.
 - No current leadership status asserted from an older publication.
 - No member/commission/faction list without a checked source.

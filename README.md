@@ -50,7 +50,7 @@ Konten faktual yang dicantumkan pada prototipe harus selalu disertai sumber dan 
 
 - Situs Sekretariat DPRD Provinsi Kalimantan Barat: https://dprd.kalbarprov.go.id/
 - Publikasi pimpinan DPRD masa jabatan 2024–2029 (26 November 2024): https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/
-- Berita optimalisasi PAD (13 November 2026): https://dprd.kalbarprov.go.id/berita/bahas-optimalisasi-pad-dprd-kalbar-gelar-pertemuan-bersama-wagub-kalbar/
+- Publikasi HUT ke-41 IKADIN (tercantum 14 November 2026; kegiatan 10 November): https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-kalbar-hadiri-hut-ke-41-kadin/\n- Berita optimalisasi PAD (13 November 2026): https://dprd.kalbarprov.go.id/berita/bahas-optimalisasi-pad-dprd-kalbar-gelar-pertemuan-bersama-wagub-kalbar/
 - Audiensi APDESI Merah Putih (publikasi 9 November 2026; kegiatan 6 November): https://dprd.kalbarprov.go.id/berita/ketua-dprd-kalbar-terima-audiensi-dprd-apdesi-merah-putih-kalbar/
 - Kunjungan Prolegma MPM POLNEP (publikasi 6 November 2026; kegiatan 4 November): https://dprd.kalbarprov.go.id/berita/kunjungan-prolegma-mpm/
 - Berita penerimaan aspirasi Kalbar Revolusi (publikasi 9 November 2026): https://dprd.kalbarprov.go.id/berita/pimpinan-komisi-komisi-dprd-kalbar-terima-aksi-kalbar-revolusi/
@@ -82,6 +82,20 @@ Foto digunakan dari sumber Commons; atribusi dan tautan lisensi disertakan pada 
 4. Jangan memakai foto pihak ketiga sebagai aset produksi tanpa memastikan hak pakainya.
 5. Jangan menghapus penanda prototipe sebelum ada persetujuan dan otorisasi kelembagaan.
 6. DPRD dan Sekretariat DPRD adalah entitas yang berbeda; struktur Sekretariat tidak boleh disamakan dengan struktur politik/alat kelengkapan DPRD.
+
+## Tes responsivitas dan interaksi
+
+Persyaratan tes lokal: Node.js 22 atau lebih baru, npm, dan Chromium Playwright.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+Suite browser memeriksa lima halaman pada lebar 320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, dan 2560 piksel. Tes juga memeriksa navigasi mobile, pencarian Prolegma, kontrol slider, dan preferensi reduced-motion. Tes menghasilkan screenshot full-page beranda, profil, pimpinan, berita, dan informasi publik pada viewport 390px serta 1440px di direktori output Playwright lokal. GitHub Actions menjalankan pemeriksaan browser; unggahan artifact dinonaktifkan karena kuota penyimpanan Actions pada repository sedang penuh.
+
+Tes lebar viewport bukan pengganti pemeriksaan pada perangkat fisik. Periksa juga sentuhan, zoom sistem, orientasi, dan performa jaringan pada perangkat yang tersedia.
 
 ## Deployment
 

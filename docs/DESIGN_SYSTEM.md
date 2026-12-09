@@ -38,3 +38,7 @@ No numeric KPI or charts are included because the prototype has no verified time
 - Metadata text on the dark hero uses a light solid token (#D6DECE) rather than low-opacity white.
 - Focus-visible outlines, keyboard controls, image alt text, viewport metadata, and reduced-motion support are included.
 - Motion is progressive enhancement; the content remains available when JavaScript is disabled.
+
+## Responsive QA coverage
+
+The Playwright suite checks page layout at 15 viewport widths: 320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, and 2560 CSS pixels. It verifies the five public pages, mobile navigation, local search, hero carousel controls, and reduced-motion preference. Automated viewport checks do not replace physical-device checks for touch, operating-system zoom, orientation, and network conditions.

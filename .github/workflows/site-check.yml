@@ -3,22 +3,21 @@ name: Static site checks
 on:
   push:
     branches:
-      - main
-      - 'feat/**'
+      - root
   pull_request:
     branches:
-      - main
+      - root
 
 permissions:
   contents: read
 
 concurrency:
-  group: site-checks-${{ github.ref }}
+  group: site-checks-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    name: Validate static website
+    name: Static, responsive, and interaction checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,10 +26,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Check JavaScript syntax
-        run: node --check assets/js/site.js
+      - name: Install development dependencies
+        run: npm install --no-audit --no-fund
 
-      - name: Validate HTML structure and local references
-        run: node scripts/verify-site.mjs
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run static and browser tests
+        run: npm test
