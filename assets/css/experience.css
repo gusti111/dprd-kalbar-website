@@ -55,3 +55,7 @@
 .hero-video-background:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,11,.22),transparent 70%);pointer-events:none}
 .hero-video-open{position:relative;z-index:6}
 @media(max-width:680px){.hero-video-background iframe{min-width:177.78vh;min-height:100vh}}
+
+/* Keep section-heading entrance motion vertical so it cannot widen the page. */
+.js-motion .section-heading.reveal{transform:translateY(18px)}
+.js-motion .section-heading.reveal.is-visible{transform:none}
