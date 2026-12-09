@@ -119,3 +119,12 @@
 .hero-media-poster-credit[hidden]{display:none}
 @media(max-width:680px){.hero-media-poster-credit{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.hero-media-poster-credit{transition:none}}
+
+/* Keep mobile carousel controls on their own rail so the caption never competes for width. */
+@media(max-width:680px){
+ .hero-bottom{flex-direction:column;align-items:stretch;gap:8px}
+ .hero-caption{max-width:none;min-height:16px}
+ .hero-controls{width:100%;flex-direction:row;justify-content:space-between;align-items:center;gap:8px}
+ .hero-progress{width:clamp(42px,18vw,70px);flex:0 0 auto}
+ .hero-control-actions{gap:5px}
+}
