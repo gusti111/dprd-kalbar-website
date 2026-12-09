@@ -35,7 +35,7 @@ Diperiksa pada 9 Desember 2026. Tanggal publikasi dan tanggal peristiwa dibedaka
 | Pembentukan pimpinan 2024–2029 | Publikasi 26 Nov 2024; sumpah/janji 25 Nov 2024 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/) |
 | Pelantikan 65 anggota DPRD | 30 Sep 2024; publikasi Diskominfo 30 Sep 2024 | [Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/berita/65-anggota-dprd-kalbar-periode-2024-2029-resmi-dilantik/) |
 
-## Foto dan video yang ditampilkan
+## Foto dan video yang ditampilkan\n\nVideo sorotan beranda menggunakan rekaman rapat paripurna yang diterbitkan Adpim Prov Kalbar pada 9 Desember 2025 (`y1F5LUtmVvc`). Pemutaran latar dimulai dalam keadaan mute; pemutar dengan suara dibuka atas tindakan pengguna. Ini bukan siaran langsung.
 
 | Media | Sumber/tanggal | Cara penggunaan |
 |---|---|---|
@@ -47,7 +47,7 @@ Diperiksa pada 9 Desember 2026. Tanggal publikasi dan tanggal peristiwa dibedaka
 | Video penetapan Raperda | [Adpim Prov Kalbar di YouTube](https://www.youtube.com/watch?v=y1F5LUtmVvc), 9 Des 2025 | Embed privasi YouTube; tautan asli dipertahankan |
 | Video pelantikan anggota DPRD 2024–2029 | [Pemprov Kalbar di YouTube](https://www.youtube.com/watch?v=emCwgJdRoho), 30 Sep 2024 | Embed privasi YouTube; tautan asli dipertahankan |
 
-## Catatan editorial dan hak pakai
+## Catatan editorial dan hak pakai\n\nHalaman `baca-berita.html` menyajikan ringkasan editorial yang ditulis ulang berdasarkan informasi publikasi. Halaman ini bukan salinan lengkap artikel penerbit; setiap ringkasan menyediakan tautan ke sumber asli.
 
 - Pada publikasi HUT ke-41, judul halaman sumber menyebut KADIN, tetapi isi artikel menjelaskan HUT IKADIN. Teks website mengikuti isi artikel dan menambahkan catatan perbedaan judul.
 - Susunan pimpinan diambil dari publikasi 26 November 2024. Jangan menganggapnya sebagai konfirmasi susunan aktif tanpa memeriksa keputusan terbaru.

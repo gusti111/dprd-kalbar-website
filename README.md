@@ -82,7 +82,7 @@ Lambang AKCAYA pada antarmuka merujuk ke aset `https://diskominfo.kalbarprov.go.
 
 Jangan menyajikan susunan pimpinan dari publikasi 2024 sebagai data aktif tanpa pemeriksaan ulang. Jangan menambahkan agenda, angka, statistik, daftar anggota/komisi/fraksi, atau informasi baru tanpa sumber publik yang dapat diperiksa. DPRD dan Sekretariat DPRD adalah entitas yang berbeda.
 
-## Menjalankan secara lokal
+## Pengalaman media dan pembacaan internal\n\n- Beranda memiliki panel video sorotan YouTube yang diputar otomatis tanpa suara sebagai latar; tombol membuka pemutar dengan kontrol di dalam dialog halaman. Pemutaran otomatis mengikuti kebijakan browser dan preferensi pengguna.\n- Galeri foto beranda menggunakan slider horizontal otomatis dengan kontrol manual, berhenti saat pointer/fokus berada di galeri, dan membuka foto dalam lightbox.\n- Kartu berita membuka `baca-berita.html` yang menyajikan ringkasan editorial dan metadata publikasi. Tautan sumber asli tetap tersedia. Halaman pembaca tidak menyalin penuh artikel penerbit.\n- Video YouTube ditanam menggunakan domain `youtube-nocookie.com`; ketersediaan embed tetap bergantung pada pengaturan pemilik video dan koneksi pengguna.\n\n## Menjalankan secara lokal
 
 Buka `index.html` di browser, atau jalankan server sederhana:
 
@@ -102,7 +102,7 @@ npx playwright install chromium
 npm test
 ```
 
-Pemeriksaan otomatis mencakup lima halaman pada 15 lebar viewport (320–2560 px), navigasi mobile, pencarian lokal, slider, pemuatan lambang, galeri, video, scroll reveal, dan preferensi reduced-motion. Screenshot halaman penuh pada lebar 390 px dan 1440 px dibuat sebagai bukti visual pada direktori output Playwright lokal.
+Pemeriksaan otomatis mencakup lima halaman utama pada 15 lebar viewport (320–2560 px), navigasi mobile, pencarian lokal, slider, pemuatan lambang, galeri, video, scroll reveal, dan preferensi reduced-motion. Screenshot halaman penuh pada lebar 390 px dan 1440 px dibuat sebagai bukti visual pada direktori output Playwright lokal.
 
 ## Hosting
 

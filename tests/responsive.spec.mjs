@@ -196,3 +196,37 @@ test('reduced motion preference disables automatic carousel playback', async ({ 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#hero-pause')).toHaveAttribute('aria-label', 'Lanjutkan slider otomatis');
 });
+
+
+test('homepage embeds a muted hero video and exposes an in-page player popup', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const hero = page.locator('.hero-video-panel');
+  await expect(hero).toBeVisible();
+  await expect(hero.locator('iframe')).toHaveAttribute('src', /autoplay=1&mute=1/);
+  await hero.locator('.hero-video-open').click();
+  await expect(page.locator('dialog.media-dialog')).toBeVisible();
+  await expect(page.locator('dialog.media-dialog iframe')).toHaveAttribute('src', /autoplay=1/);
+  await page.locator('.media-dialog-close').click();
+  await expect(page.locator('dialog.media-dialog')).not.toBeVisible();
+});
+
+test('homepage photo gallery has working controls and in-page lightbox', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const gallery = page.locator('.photo-gallery-grid');
+  await expect(page.locator('.gallery-controls')).toBeVisible();
+  await page.locator('[data-gallery-next]').click();
+  await expect.poll(() => gallery.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
+  await gallery.locator('.photo-story-image').first().click();
+  await expect(page.locator('dialog.media-dialog img')).toBeVisible();
+});
+
+test('news cards open an internal reader and retain the original source link', async ({ page }) => {
+  await page.goto('/berita.html', { waitUntil: 'domcontentloaded' });
+  await page.locator('.news-archive-card a').first().click();
+  await expect(page).toHaveURL(/baca-berita\.html\?id=/);
+  await expect(page.locator('#reader-title')).toContainText('IKADIN');
+  await expect(page.locator('#reader-source')).toHaveAttribute('href', /dprd\.kalbarprov\.go\.id\/berita\//);
+  await expect(page.locator('#reader-summary')).toBeVisible();
+});
