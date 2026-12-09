@@ -6,6 +6,8 @@ const pages = [
   { path: '/pimpinan.html', slug: 'pimpinan', title: /Pimpinan DPRD Kalbar/ },
   { path: '/berita.html', slug: 'berita', title: /Berita DPRD Kalbar/ },
   { path: '/informasi-publik.html', slug: 'informasi-publik', title: /Informasi Publik DPRD Kalbar/ },
+  { path: '/agenda.html', slug: 'agenda', title: /Agenda — DPRD Kalimantan Barat/ },
+  { path: '/legislasi.html', slug: 'legislasi', title: /Legislasi — DPRD Kalimantan Barat/ },
 ];
 
 const viewportWidths = [320, 360, 375, 390, 430, 540, 620, 768, 820, 861, 1024, 1280, 1440, 1920, 2560];
@@ -95,7 +97,7 @@ test('mobile navigation opens, navigates, and closes', async ({ page }) => {
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(nav).toBeVisible();
-    await expect(nav.locator('a')).toHaveCount(5);
+    await expect(nav.locator('a')).toHaveCount(7);
 
     await nav.getByRole('link', { name: 'Profil DPRD' }).click();
     await expect(page).toHaveURL(/\/profil\.html$/);
@@ -230,4 +232,32 @@ test('news cards open an internal reader and retain the original source link', a
   await expect(page.locator('#reader-title')).toContainText('IKADIN');
   await expect(page.locator('#reader-source')).toHaveAttribute('href', /dprd\.kalbarprov\.go\.id\/berita\//);
   await expect(page.locator('#reader-summary')).toBeVisible();
+});
+
+
+test('agenda archive supports search and category filtering without presenting future schedules', async ({ page }) => {
+  await page.goto('/agenda.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.portal-event-card')).toHaveCount(7);
+  await expect(page.locator('.portal-disclaimer')).toContainText('bukan daftar agenda terkini');
+  await page.locator('[data-portal-category]').selectOption('Paripurna');
+  await expect(page.locator('.portal-event-card:visible')).toHaveCount(2);
+  await page.locator('[data-portal-search]').fill('KPK');
+  await expect(page.locator('.portal-event-card:visible')).toHaveCount(0);
+  await expect(page.locator('[data-portal-empty]')).toBeVisible();
+});
+
+test('legislation directory filters documents and keeps official source links', async ({ page }) => {
+  await page.goto('/legislasi.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.portal-document-card')).toHaveCount(6);
+  await page.locator('[data-portal-search]').fill('Propemperda');
+  await expect(page.locator('.portal-document-card:visible')).toHaveCount(1);
+  await expect(page.locator('.portal-document-card:visible a').first()).toHaveAttribute('href', /keputusan-dprd-no-11-th-2025/);
+});
+
+test('leadership directory shows photo attribution and footer social links', async ({ page }) => {
+  await page.goto('/pimpinan.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.leader-photo-card')).toHaveCount(4);
+  await expect(page.locator('.leader-photo-source')).toHaveCount(4);
+  await expect(page.locator('footer a[href="https://www.instagram.com/dprd.kalbar/"]')).toBeVisible();
+  await expect(page.locator('footer a[href="https://id.linkedin.com/company/dprd-provinsi-kalimantan-barat"]')).toBeVisible();
 });
