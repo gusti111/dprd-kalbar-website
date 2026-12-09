@@ -1,7 +1,7 @@
 # UI/UX Review Notes
 
 Date: 9 December 2026  
-Scope: Home, Profil DPRD, Pimpinan, Berita, Baca Berita, Informasi Publik
+Scope: Home, Profil DPRD, Pimpinan, Berita, Baca Berita, Informasi Publik (plus the existing agenda and legislation directories)
 
 ## Existing design system
 
@@ -51,4 +51,4 @@ The change intentionally does not replace page structures, navigation, article r
 
 ## Verification
 
-The existing Playwright coverage already iterates 15 viewport widths (320–2560 CSS px) across seven public pages and captures full-page evidence at 390 px and 1440 px. The hero-specific browser assertion is updated to validate HTML5 media attributes, media/content synchronization, poster fallback, and source-link switching. The workflow change only publishes the already captured homepage screenshots as a short-lived artifact; test runner, viewport matrix, and test execution are unchanged.
+The existing Playwright coverage already iterates 15 viewport widths (320–2560 CSS px) across eight pages including the internal news reader and captures full-page evidence at 390 px and 1440 px. The hero-specific browser assertion is updated to validate HTML5 media attributes, media/content synchronization, poster fallback, and source-link switching. The workflow change only publishes the already captured homepage screenshots as a short-lived artifact; test runner, viewport matrix, and test execution are unchanged.
