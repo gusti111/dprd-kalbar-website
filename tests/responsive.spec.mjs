@@ -148,6 +148,47 @@ test('scroll reveal hides on exit and replays when the content enters again', as
   await expect(target).toHaveClass(/is-visible/);
 });
 
+
+test('AKCAYA emblem dimensions stay contained in the brand area', async ({ page }) => {
+  for (const route of pages) {
+    await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+    for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
+      const img = page.locator(selector);
+      await expect(img).toBeVisible();
+      await expect.poll(async () => img.evaluate((node) => node.complete && node.naturalWidth > 0)).toBe(true);
+      const size = await img.boundingBox();
+      expect(size.width).toBeLessThanOrEqual(40);
+      expect(size.height).toBeLessThanOrEqual(55);
+    }
+  }
+});
+
+test('news page separates 2026 publications from dated archive and contains sourced media', async ({ page }) => {
+  await page.goto('/berita.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.news-card-grid .news-archive-card')).toHaveCount(10);
+  await expect(page.locator('.archive-highlights-grid .archive-highlight')).toHaveCount(4);
+  await expect(page.locator('.media-story-grid .media-story')).toHaveCount(3);
+  await expect(page.locator('.video-gallery-grid .video-card')).toHaveCount(2);
+  await expect(page.locator('.video-gallery-grid iframe[title]')).toHaveCount(2);
+});
+
+test('public information page has a compact source directory and reading guide', async ({ page }) => {
+  await page.goto('/informasi-publik.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.public-access-layout')).toBeVisible();
+  await expect(page.locator('.public-source-row')).toHaveCount(5);
+  await expect(page.locator('.public-checks-grid .public-check-card')).toHaveCount(3);
+});
+
+test('back-to-top control appears after scrolling and returns to the start', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => window.scrollTo(0, 1100));
+  const control = page.locator('.back-to-top');
+  await expect(control).toHaveClass(/is-visible/);
+  await control.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+});
+
 test('reduced motion preference disables automatic carousel playback', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
