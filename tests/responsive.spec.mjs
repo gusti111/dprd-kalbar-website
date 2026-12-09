@@ -5,6 +5,7 @@ const pages = [
   { path: '/profil.html', slug: 'profil', title: /Profil DPRD Kalbar/ },
   { path: '/pimpinan.html', slug: 'pimpinan', title: /Pimpinan DPRD Kalbar/ },
   { path: '/berita.html', slug: 'berita', title: /Berita DPRD Kalbar/ },
+  { path: '/baca-berita.html?id=pimpinan-dprd-kalbar-hadiri-hut-ke-41-kadin', slug: 'baca-berita', title: /IKADIN.*DPRD Kalimantan Barat/ },
   { path: '/informasi-publik.html', slug: 'informasi-publik', title: /Informasi Publik DPRD Kalbar/ },
   { path: '/agenda.html', slug: 'agenda', title: /Agenda — DPRD Kalimantan Barat/ },
   { path: '/legislasi.html', slug: 'legislasi', title: /Legislasi — DPRD Kalimantan Barat/ },
@@ -21,6 +22,7 @@ test.describe('responsive layout across common device widths', () => {
         await page.goto(route.path, { waitUntil: 'domcontentloaded' });
         await expect(page).toHaveTitle(route.title);
         await expect(page.locator('main')).toBeVisible();
+
 
         const layout = await page.evaluate(() => {
           const viewport = window.innerWidth;
@@ -76,6 +78,19 @@ test('capture full-page desktop and mobile evidence for all pages', async ({ pag
     for (const route of pages) {
       await page.goto(route.path, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main')).toBeVisible();
+      await page.addStyleTag({
+        content: '.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}',
+      });
+      await page.evaluate(async () => {
+        const images = [...document.querySelectorAll('img[loading="lazy"]')];
+        images.forEach((image) => { image.loading = 'eager'; });
+        await Promise.all(images.map((image) => image.complete ? Promise.resolve() : new Promise((resolve) => {
+          image.addEventListener('load', resolve, { once: true });
+          image.addEventListener('error', resolve, { once: true });
+          setTimeout(resolve, 900);
+        })));
+      });
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       const fileName = `${width}px-${route.slug}.png`;
       await page.screenshot({
         path: testInfo.outputPath(fileName),
@@ -200,21 +215,40 @@ test('reduced motion preference disables automatic carousel playback', async ({ 
 });
 
 
-test('homepage embeds a muted hero video and exposes an in-page player popup', async ({ page }) => {
+test('homepage hybrid hero synchronizes HTML5 video poster and documentation slides', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const hero = page.locator('.hero-video-background');
-  await expect(hero).toBeVisible();
-  await expect(hero.locator('iframe')).toHaveAttribute('src', /autoplay=1&mute=1/);
-  const heroBox = await page.locator('.hero').boundingBox();
-  const videoBox = await hero.locator('iframe').boundingBox();
-  expect(videoBox.width).toBeGreaterThanOrEqual(heroBox.width);
-  expect(videoBox.height).toBeGreaterThanOrEqual(heroBox.height);
-  await page.locator('.hero-media-action .hero-video-open').click();
-  await expect(page.locator('dialog.media-dialog')).toBeVisible();
-  await expect(page.locator('dialog.media-dialog iframe')).toHaveAttribute('src', /autoplay=1/);
-  await page.locator('.media-dialog-close').click();
-  await expect(page.locator('dialog.media-dialog')).not.toBeVisible();
+
+  const hero = page.locator('.hero');
+  const mediaSlides = hero.locator('.hero-media');
+  const video = hero.locator('.hero-background-video');
+  await expect(mediaSlides).toHaveCount(3);
+  await expect(hero.locator('.hero-media[data-hero-media="0"]')).toHaveClass(/is-active/);
+  await expect(video).toHaveAttribute('muted', '');
+  await expect(video).toHaveAttribute('autoplay', '');
+  await expect(video).toHaveAttribute('loop', '');
+  await expect(video).toHaveAttribute('playsinline', '');
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveAttribute('data-local-video', 'assets/videos/hero-kalbar.mp4');
+  await expect(video).toHaveAttribute('poster', /Gedung_DPRD_Kalimantan_Barat/);
+  await expect(video).not.toHaveAttribute('src', /.+/);
+  await expect(page.locator('#hero-media-poster-credit')).toBeVisible();
+  await expect(page.locator('#hero-media-poster-credit')).toHaveAttribute('href', /commons\.wikimedia\.org/);
+
+  const heroBox = await hero.boundingBox();
+  const stageBox = await hero.locator('.hero-media-stage').boundingBox();
+  expect(stageBox.width).toBeGreaterThanOrEqual(heroBox.width);
+  expect(stageBox.height).toBeGreaterThanOrEqual(heroBox.height);
+
+  await page.locator('#hero-next').click();
+  await expect(hero.locator('.hero-media[data-hero-media="1"]')).toHaveClass(/is-active/);
+  await expect(hero.locator('.hero-media[data-hero-media="0"]')).toHaveAttribute('aria-hidden', 'true');
+  await expect.poll(() => video.evaluate((node) => node.paused)).toBe(true);
+  await expect(page.locator('#hero-media-source')).toHaveAttribute('href', /dprd\.kalbarprov\.go\.id\/berita\/pidato-perdana/);
+
+  await page.locator('#hero-next').click();
+  await expect(hero.locator('.hero-media[data-hero-media="2"]')).toHaveClass(/is-active/);
+  await expect(page.locator('#hero-media-source')).toHaveAttribute('href', /paripurna-penyampaian-laporan-kegiatan-reses/);
 });
 
 test('homepage photo gallery has working controls and in-page lightbox', async ({ page }) => {

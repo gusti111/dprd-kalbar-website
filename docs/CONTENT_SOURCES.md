@@ -94,3 +94,23 @@ Potret di atas berasal dari sumber berbeda, bukan satu set foto resmi seragam. A
 - LinkedIn [DPRD Provinsi Kalimantan Barat](https://id.linkedin.com/company/dprd-provinsi-kalimantan-barat).
 
 Belum ditambahkan tautan Facebook, YouTube, X, atau TikTok khusus DPRD karena belum ditemukan rujukan yang cukup jelas untuk memastikan akun tersebut milik DPRD, bukan Pemprov atau Diskominfo.
+
+## Media hero hybrid — 9 Desember 2026
+
+Hero menggunakan tiga slide yang sinkron antara teks dan visual. Slide pertama menyiapkan elemen video HTML5 lokal dengan poster; slide berikutnya menggunakan foto dokumentasi kegiatan.
+
+| Slide | Visual | Sumber dan batas penggunaan |
+|---|---|---|
+| Video utama / poster | Gedung DPRD Kalimantan Barat | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gedung_DPRD_Kalimantan_Barat.jpg), SingkawangTELADAN, CC BY-SA 4.0. Kredit dan tautan lisensi harus dipertahankan. |
+| Dokumentasi paripurna | Pidato perdana Gubernur periode 2025–2030, kegiatan 3 Maret 2025 | [Publikasi Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pidato-perdana-gubernur-kalimantan-barat-periode-2025-2030/). Foto ditautkan ke penerbit; izin penggunaan ulang perlu dikonfirmasi. |
+| Dokumentasi reses | Penyampaian laporan kegiatan reses, 2 Mei 2025 | [Publikasi Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/paripurna-penyampaian-laporan-kegiatan-reses/). Foto ditautkan ke penerbit; izin penggunaan ulang perlu dikonfirmasi. |
+
+### Status video lokal
+
+- **Belum tersedia:** `assets/videos/hero-kalbar.mp4`. File referensi yang menyebut `/videos/drone-kalbar.mp4` tidak disertakan dalam arsip yang dapat diakses saat implementasi; tidak ada footage yang dibuat atau diklaim tersedia.
+- Elemen `video` menggunakan `muted`, `autoplay`, `loop`, `playsinline`, dan `preload="none"`. JavaScript memeriksa keberadaan file hanya saat slide video aktif; bila file tidak tersedia atau gagal diputar, poster tetap tampil.
+- Slide foto tidak memuat video. Video dijeda saat slide tidak aktif, halaman tersembunyi, carousel dijeda, atau preferensi `prefers-reduced-motion` aktif.
+- Footage yang diperlukan: rekaman resmi DPRD/Pemprov Kalbar yang boleh digunakan, idealnya landscape 16:9 dan berdurasi pendek untuk loop. Video tidak boleh memuat informasi yang tidak terverifikasi dan tidak diperlukan bersuara untuk memahami halaman.
+- Format target: MP4 (H.264) pada path di atas. WebM dapat disediakan sebagai alternatif setelah file resminya tersedia dan sumber/izin penggunaannya dicatat.
+
+Atribusi foto dan sumber rekaman tidak otomatis memberikan izin penggandaan. Konfirmasi izin kepada pemilik media sebelum situs dipakai sebagai kanal resmi atau footage disalin ke repository.
