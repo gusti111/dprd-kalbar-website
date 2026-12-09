@@ -131,7 +131,7 @@ test('the AKCAYA regional emblem loads in each page header and footer', async ({
     for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
       const emblem = page.locator(selector);
       await expect(emblem).toBeVisible();
-      await expect(emblem).toHaveAttribute('src', /^https:\/\/diskominfo\\.kalbarprov\\.go\\.id\\/akcaya-logo\\.png$/);
+      await expect(emblem).toHaveAttribute('src', 'https://diskominfo.kalbarprov.go.id/akcaya-logo.png');
       await expect.poll(async () => emblem.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
   }
