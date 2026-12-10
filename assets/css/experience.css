@@ -59,3 +59,27 @@
 /* Keep section-heading entrance motion vertical so it cannot widen the page. */
 .js-motion .section-heading.reveal{transform:translateY(18px)}
 .js-motion .section-heading.reveal.is-visible{transform:none}
+
+
+/* Final homepage media refinements loaded after the shared site system. */
+.hero-video-background{background:#091d13}
+.hero-video-background iframe{filter:saturate(.9) contrast(1.05)}
+.hero-media-action .hero-video-open{border-radius:10px}
+.photo-gallery-grid{gap:18px;padding:5px 2px 20px}
+.photo-gallery-grid>.photo-story-card{flex-basis:min(390px,84vw)}
+.photo-story-card{border-radius:16px;overflow:hidden}
+.photo-story-image{aspect-ratio:16/10;height:auto}
+.media-dialog{border-radius:18px;overflow:hidden}
+.media-dialog-inner{padding:22px}
+.reader-hero{padding:clamp(58px,7vw,82px) 0 48px}
+.reader-hero h1{max-width:960px;font-size:clamp(38px,5vw,62px);letter-spacing:-.035em}
+.reader-layout{gap:clamp(30px,5vw,66px);padding:clamp(42px,6vw,72px) 0 88px}
+.reader-article p{font-size:16px;line-height:1.9}
+.reader-source{border-radius:16px;box-shadow:0 10px 28px rgba(17,46,31,.05)}
+@media(max-width:680px){
+ .photo-gallery-grid>.photo-story-card{flex-basis:88vw}
+ .media-dialog-inner{padding:12px}
+ .reader-hero{padding:54px 0 38px}
+ .reader-layout{padding:38px 0 64px}
+ .reader-article p{font-size:15px}
+}
