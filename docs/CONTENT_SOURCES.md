@@ -9,7 +9,7 @@ Diperiksa pada 9 Desember 2026. Tanggal publikasi dan tanggal peristiwa dibedaka
 | Fungsi DPRD | Pembentukan Perda, anggaran, dan pengawasan | [UU No. 23/2014, Pasal 96 — BPK](https://peraturan.bpk.go.id/Details/38685/uu-no-23-tahun-2014) | Rujukan hukum |
 | Susunan pimpinan | Empat unsur pimpinan masa jabatan 2024–2029 | [Sekretariat DPRD](https://dprd.kalbarprov.go.id/berita/pimpinan-dprd-prov-kalbar-masa-jabatan-2024-2029-resmi-terbentuk/) | Terbit 26 Nov 2024; bukan bukti bahwa tidak ada perubahan setelahnya |
 | Lambang daerah | Bentuk dan makna lambang daerah | [Perda No. 4/1964 — JDIH Kalbar](https://jdih.kalbarprov.go.id/peraturan/detail-peraturan/86) | Rujukan hukum; penggunaan sebagai identitas institusi perlu otorisasi |
-| Berkas lambang | Aset gambar AKCAYA | [Galeri Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/galeri/2023-08-18-10-27-46/) | Sumber gambar yang dipakai pada header, footer, panel beranda, dan favicon |
+| Berkas lambang | Aset gambar AKCAYA (salinan lokal: `assets/images/akcaya-emblem.png`) | [Galeri Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/galeri/2023-08-18-10-27-46/) | Sumber gambar yang dipakai pada header, footer, panel beranda, dan favicon |
 
 ## Publikasi terbaru yang tersedia pada sumber saat diperiksa
 
@@ -52,7 +52,7 @@ Diperiksa pada 9 Desember 2026. Tanggal publikasi dan tanggal peristiwa dibedaka
 - Pada publikasi HUT ke-41, judul halaman sumber menyebut KADIN, tetapi isi artikel menjelaskan HUT IKADIN. Teks website mengikuti isi artikel dan menambahkan catatan perbedaan judul.
 - Susunan pimpinan diambil dari publikasi 26 November 2024. Jangan menganggapnya sebagai konfirmasi susunan aktif tanpa memeriksa keputusan terbaru.
 - Halaman sumber foto media/instansi yang diperiksa tidak menyebut lisensi reuse terbuka. Atribusi tidak otomatis memberi hak penggunaan ulang; konfirmasi izin kepada penerbit/pemilik sebelum pemakaian sebagai kanal institusi.
-- Lambang AKCAYA yang ditampilkan memakai aset PNG dari [galeri resmi Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/galeri/2023-08-18-10-27-46/) (`https://diskominfo.kalbarprov.go.id/akcaya-logo.png`). Penggunaan sebagai identitas resmi DPRD tetap memerlukan persetujuan pihak berwenang.
+- Lambang AKCAYA pada antarmuka menggunakan salinan lokal `assets/images/akcaya-emblem.png`. Bentuknya dicocokkan dengan lambang yang dipublikasikan pada [galeri Diskominfo Kalbar](https://diskominfo.kalbarprov.go.id/galeri/2023-08-18-10-27-46/) dan [Perda Kalbar No. 4 Tahun 1964](https://jdih.kalbarprov.go.id/peraturan/detail-peraturan/86). Untuk penggunaan kelembagaan, minta berkas master dan persetujuan dari instansi berwenang. Penggunaan sebagai identitas resmi DPRD tetap memerlukan persetujuan pihak berwenang.
 - Tidak ada agenda, statistik, jumlah anggota baru, atau informasi aktif yang dibuat tanpa sumber.
 
 
