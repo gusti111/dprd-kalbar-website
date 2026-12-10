@@ -198,7 +198,7 @@ test('the self-hosted project mark loads in each page header and footer', async 
     for (const selector of ['header .brand-mark img', 'footer .brand-mark img']) {
       const emblem = page.locator(selector);
       await expect(emblem).toBeVisible();
-      await expect(emblem).toHaveAttribute('src', 'favicon.svg');
+      await expect(emblem).toHaveAttribute('src', 'assets/images/akcaya-emblem.png');
       await expect.poll(async () => emblem.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
   }
